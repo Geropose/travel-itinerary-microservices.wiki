@@ -4,7 +4,8 @@
 
 Antes de empezar con ADD definimos los límites del sistema y con quién interactúa.
 
-![Diagrama de contexto](img/contexto.png)
+<img width="3396" height="2487" alt="contexto" src="https://github.com/user-attachments/assets/ae0fb328-2470-44b4-9eae-1d17cfaa51d0" />
+
 
 **Leyenda:** el recuadro amarillo es el límite del sistema Trotamundos. Los ovalos son personas
 (actores). Los rectángulos de afuera son sistemas externos. Las flechas indican quién inicia la
@@ -165,4 +166,5 @@ integración futura (QA-10).
 Cada escenario tiene una prioridad **(importancia para el negocio, dificultad técnica)**, con valores
 H (alta), M (media) y L (baja).
 
-![Árbol de utilidad](img/utility-tree.png)
+<img width="2781" height="6666" alt="arbol-utilidad" src="https://github.com/user-attachments/assets/db05d792-f631-4a52-b5f7-3b900d5f3315" />
+
