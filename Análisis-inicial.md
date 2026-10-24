@@ -4,7 +4,7 @@
 
 Antes de empezar con ADD definimos los límites del sistema y con quién interactúa.
 
-<img width="3396" height="2487" alt="contexto" src="https://github.com/user-attachments/assets/ae0fb328-2470-44b4-9eae-1d17cfaa51d0" />
+<img width="3204" height="1677" alt="contexto" src="https://github.com/user-attachments/assets/56455429-da8a-44d4-abb5-63318d80e095" />
 
 
 **Leyenda:** el recuadro amarillo es el límite del sistema Trotamundos. Los ovalos son personas
@@ -166,5 +166,5 @@ integración futura (QA-10).
 Cada escenario tiene una prioridad **(importancia para el negocio, dificultad técnica)**, con valores
 H (alta), M (media) y L (baja).
 
-<img width="2781" height="6666" alt="arbol-utilidad" src="https://github.com/user-attachments/assets/db05d792-f631-4a52-b5f7-3b900d5f3315" />
 
+<img width="1902" height="4338" alt="arbol-utilidad" src="https://github.com/user-attachments/assets/b214da23-ac21-4ea4-88c0-664bc2b52b3d" />
