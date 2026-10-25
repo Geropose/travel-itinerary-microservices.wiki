@@ -146,4 +146,4 @@ Cada servicio tiene su propia base de datos y corre en varias instancias (tácti
 | QA-5 | Parcial | Hay escalado horizontal. Falta resolver los picos en el procesamiento de actualizaciones (Iteración 2). |
 | UC-1 a UC-7 | Parcial | Cada caso de uso tiene un servicio responsable, falta el detalle. |
 
-**Próxima iteración:** [Iteración 2](Iteracion-2) — actualización automática de viajes (UC-1, UC-5, QA-1).
+**Próxima iteración:** [Iteración 2](Iteracion-2) — actualización automática de viajes (UC-1, UC-5, QA-1, QA_5).
