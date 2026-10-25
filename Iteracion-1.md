@@ -144,6 +144,6 @@ Cada servicio tiene su propia base de datos y corre en varias instancias (tácti
 | CONST-1 | Cumplido | Hay aplicación web y móvil. |
 | QA-4 | Parcial | Hay redundancia y detección de fallas. Falta replicar las bases de datos y pensar qué pasa si cae un centro de datos entero. |
 | QA-5 | Parcial | Hay escalado horizontal. Falta resolver los picos en el procesamiento de actualizaciones (Iteración 2). |
-| UC-1 a UC-7 | Parcial | Cada caso de uso tiene un servicio responsable falta el detalle. |
+| UC-1 a UC-7 | Parcial | Cada caso de uso tiene un servicio responsable, falta el detalle. |
 
 **Próxima iteración:** [Iteración 2](Iteracion-2) — actualización automática de viajes (UC-1, UC-5, QA-1).
