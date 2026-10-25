@@ -94,7 +94,7 @@ El resto de los componentes de la Iteración 1 no cambia.
 
 ## Paso 6: Diagrama de la arquitectura
 
-<img width="3200" height="1720" alt="iteracion2" src="https://github.com/user-attachments/assets/0d40dea6-27ca-4d6e-a774-c2a30f91e68c" />
+<img width="800" alt="iteracion2" src="https://github.com/user-attachments/assets/0d40dea6-27ca-4d6e-a774-c2a30f91e68c"/>
 
 ### Leyenda
 
