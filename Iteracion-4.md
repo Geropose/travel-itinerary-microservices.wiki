@@ -97,7 +97,7 @@ Los demás microservicios también se despliegan en las dos regiones. El resto d
 
 ## Paso 6: Diagrama de la arquitectura
 
-//ADJUNTAR IMAGEN
+<img width="800" alt="iteracion4" src="https://github.com/user-attachments/assets/6d705f1f-7561-4b6b-8b84-852c073ac1b6" />
 
 ### Leyenda
 
