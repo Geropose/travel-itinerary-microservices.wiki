@@ -100,7 +100,7 @@ Cada servicio tiene su propia base de datos y corre en varias instancias (tácti
 
 ## Paso 6: Diagrama de la arquitectura
 
-<img width="3200" height="2160" alt="iteracion1" src="https://github.com/user-attachments/assets/f0c0f5d3-dc15-4408-8a2c-947191a750fa" />
+<img width="800" alt="iteracion1" src="https://github.com/user-attachments/assets/f0c0f5d3-dc15-4408-8a2c-947191a750fa" />
 
 ### Leyenda
 
