@@ -33,7 +33,7 @@ Desventajas:
 
 Ventajas:
 * Las actualizaciones importantes llegan primero.
-* Evita sondear millones de buzones con la misma frecuencia, que sería muy costoso.
+* Evita examinar millones de buzones con la misma frecuencia, que sería muy costoso.
 
 Desventajas:
 * Un correo de un usuario sin viajes próximos puede tardar más en procesarse.
@@ -76,7 +76,7 @@ Desventajas:
 
 Elegimos **Publish-Subscribe**. Resuelve los dos pendientes de la Iteración 1: el Servicio de Correo ya no espera al Servicio de Viajes, y los picos de actualizaciones quedan en el broker en lugar de saturar al Servicio de Viajes (QA-5). La demora que agrega el broker es de segundos, muy por debajo de los 5 minutos que pide QA-1.
 
-Las tres tácticas se aplican directamente: los consumidores del Servicio de Viajes y los procesadores de correo corren en paralelo, el sondeo de correos prioriza a los usuarios con viajes próximos y el archivado es una tarea programada. Decisión registrada en [ADR-002](ADR-002-Patron-publish-subscribe).
+Las tres tácticas se aplican directamente: los consumidores del Servicio de Viajes y los procesadores de correo corren en paralelo, el examinador de correos prioriza a los usuarios con viajes próximos y el archivado es una tarea programada. Decisión registrada en [ADR-002](ADR-002-Patron-publish-subscribe).
 
 ## Paso 5: Instanciación de componentes
 
@@ -133,7 +133,7 @@ El resto de los componentes de la Iteración 1 no cambia.
 
 | Driver | Estado | Comentario |
 |---|---|---|
-| UC-1 | Cumplido | El correo se sondea, se procesa y la reserva llega al Servicio de Viajes por el broker. |
+| UC-1 | Cumplido | El correo se revisa, se procesa y la reserva llega al Servicio de Viajes por el broker. |
 | UC-5 | Cumplido | Las reservas se agrupan por viaje y los viajes terminados se archivan con una tarea programada. |
 | QA-1 | Parcial | El camino interno es asíncrono y rápido. Falta definir cómo recibe el Servicio de Integraciones los cambios de cada proveedor. |
 | QA-5 | Parcial | Los picos de actualizaciones quedan encolados en el broker. Falta el tráfico del panel. |
