@@ -51,7 +51,7 @@ Desventajas:
 * Mayor costo: hay más servidores encendidos.
 * Hay que mantener sincronizados los datos entre réplicas.
 
-**Táctica 2: Detección de fallas (heartbeat)** — *Disponibilidad.* Un monitor consulta periódicamente el estado de cada instancia (*ping/echo*) y reinicia o saca de servicio a las que no responden.
+**Táctica 2: Detección de fallas (Ping-echo)** — *Disponibilidad.* Un monitor consulta periódicamente el estado de cada instancia (*ping/echo*) y reinicia o saca de servicio a las que no responden.
 
 Ventajas:
 * Las fallas se detectan en segundos, sin esperar a que un usuario las reporte.
