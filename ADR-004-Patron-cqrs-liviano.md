@@ -1,0 +1,56 @@
+# ADR-004: Usar CQRS liviano para el panel de viajes
+
+* **Estado:** Aceptado
+* **Fecha:** 2026-10-25
+* **Decisores:** Geronimo, Gonzalo, Facundo, Juan Pedro
+* **Iteración:** 4 · **Drivers:** UC-4, QA-2, QA-3, QA-11, QA-5, QA-4
+
+## Contexto y problema
+
+El panel de viajes es lo que más consultan los usuarios. Tiene que responder en menos de 800 ms desde la web y mostrar el primer contenido en menos de 1,4 segundos en el móvil, incluso en los picos y para usuarios de todo el mundo. Hoy el Servicio de Viajes lee y escribe sobre una misma base de datos, que además es un punto único de falla.
+
+¿Cómo hacemos para que el panel responda rápido y siga disponible aunque falle una base de datos o una región entera?
+
+## Factores de decisión
+
+* **QA-2 (Performance):** El panel web debe responder en menos de 800 ms.
+* **QA-3 (Performance):** En el móvil el primer contenido debe aparecer en menos de 1,4 segundos.
+* **QA-5 (Escalabilidad):** Los picos de consultas no deben saturar la base de datos.
+* **QA-4 (Disponibilidad):** La caída de una base de datos o de una región no debe dejar sin servicio al usuario.
+
+## Opciones consideradas
+
+1. Cliente-servidor.
+2. CQRS liviano.
+
+## Decisión
+
+Opción elegida: **CQRS liviano**, porque separa las lecturas de las escrituras: el panel se lee de la cache y de las read replicas, y la base principal solo recibe escrituras.
+
+Se complementa con tres tácticas de diseño:
+1. **Caching en memoria distribuida:** El panel armado de cada usuario se guarda en una cache compartida por todas las instancias.
+2. **Read Replicas:** Una base principal para escribir y réplicas de lectura para consultar.
+3. **Redundancia geográfica:** El sistema se despliega en dos regiones y, si una cae, se hace failover a la otra.
+
+## Consecuencias
+
+* **Bueno:** Las consultas frecuentes no acceden a la base de datos y las lecturas escalan independientemente de las escrituras.
+* **Bueno:** La caída de una base de datos o de una región no deja al sistema sin servicio.
+* **Malo:** Hay más costo de infraestructura: cache, read replicas y una segunda región.
+* **Malo:** Después de un cambio, el panel puede mostrar el dato anterior por unos segundos.
+
+## Pros y contras de las opciones
+
+### Cliente-servidor
+* Bueno, porque es simple y los datos que se leen siempre son los últimos.
+* Malo, porque en los picos las consultas compiten con las escrituras sobre la misma base.
+* Malo, porque la base de datos es un punto único de falla.
+
+### CQRS liviano
+* Bueno, porque las lecturas escalan independientemente de las escrituras.
+* Bueno, porque cada parte se optimiza para su función.
+* Malo, porque hay que mantener la cache y las réplicas actualizadas.
+
+## Más información
+
+* Documentado en: [Iteración 4](Iteracion-4)
