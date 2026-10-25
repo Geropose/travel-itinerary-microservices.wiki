@@ -20,7 +20,7 @@ Trotamundos tiene que estar disponible casi todo el tiempo (máximo 5 minutos de
 
 ## Opciones consideradas
 
-1. Monolito en capas.
+1. Capas.
 2. Arquitectura basada en Microservicios.
 
 ## Decisión
@@ -29,7 +29,7 @@ Opción elegida: **Microservicios**, porque permite aislar fallas por dominio y 
 
 Para satisfacer la disponibilidad y escalabilidad se complementa con tres tácticas de diseño:
 1. **Redundancia activa:** Múltiples instancias simultáneas de cada servicio.
-2. **Detección de fallas (Heartbeat / Ping-Echo):** Monitoreo continuo de instancias caídas.
+2. **Detección de fallas (Ping-Echo):** Monitoreo continuo de instancias caídas.
 3. **Balanceo de carga:** Derivación automática de peticiones y auto-escalado ante picos.
 
 ## Consecuencias
@@ -41,7 +41,7 @@ Para satisfacer la disponibilidad y escalabilidad se complementa con tres tácti
 
 ## Pros y contras de las opciones
 
-### Monolito en capas
+### Capas
 * Bueno, porque es más simple de desarrollar, probar y desplegar al principio.
 * Bueno, porque una única base de datos evita problemas de sincronización entre servicios.
 * Malo, porque escala entero (mayor costo) y una falla en una parte puede tumbar todo el sistema.
