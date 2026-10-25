@@ -49,7 +49,7 @@ Ventajas:
 
 Desventajas:
 * Mayor costo: hay más servidores encendidos.
-* Hay que mantener sincronizados los datos entre réplicas.
+* Las bases de datos también tienen que replicarse; si no, siguen siendo un punto único de falla.
 
 **Táctica 2: Detección de fallas (Ping-echo)** — *Disponibilidad.* Un monitor consulta periódicamente el estado de cada instancia (*ping/echo*) y reinicia o saca de servicio a las que no responden.
 
