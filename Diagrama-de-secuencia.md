@@ -16,7 +16,7 @@ Los siguientes diagramas complementan la vista estática de componentes y conect
 **Atributos de calidad relacionados:** QA-1 (actualización dentro de cinco minutos), QA-5 (escalabilidad), QA-7 (interoperabilidad), QA-8 (acceso seguro al correo).  
 **Decisiones vinculadas:** ADR-002, ADR-003 y ADR-005.
 
-<img width="2100" height="1075" alt="secuencia-reserva-correo" src="https://github.com/user-attachments/assets/ee535e5c-5c57-493d-9d9d-666847dc3f00" />
+<img width="800" height="800" alt="secuencia-reserva-correo" src="https://github.com/user-attachments/assets/ee535e5c-5c57-493d-9d9d-666847dc3f00" />
 
 
 ### Flujo principal
@@ -47,7 +47,7 @@ El desacoplamiento por eventos permite que el Servicio de Correo continúe proce
 **Atributos de calidad relacionados:** QA-9 (seguridad de itinerarios), QA-2 (latencia de respuesta web), QA-4 (disponibilidad).  
 **Decisiones vinculadas:** ADR-004 y ADR-005.
 
-<img width="2100" height="1160" alt="secuencia-itinerario-compartido" src="https://github.com/user-attachments/assets/6918621a-145a-43c0-a697-ae5b91eaab3e" />
+<img width="800" height="800" alt="secuencia-itinerario-compartido" src="https://github.com/user-attachments/assets/6918621a-145a-43c0-a697-ae5b91eaab3e" />
 
 ### Flujo principal
 
