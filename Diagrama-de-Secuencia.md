@@ -3,6 +3,7 @@
 **Tipo de vista:** Comportamiento dinámico / interacciones.  
 **Alcance:** Dos escenarios de la arquitectura diseñada en ADD.  
 **Responsable de la documentación:** Geronimo, Gonzalo, Facundo, Juan Pedro
+
 **Estado:** Comportamiento esperado; no representa una ejecución verificada del prototipo.
 
 ## 1. Propósito
