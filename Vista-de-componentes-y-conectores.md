@@ -10,8 +10,9 @@
 Esta vista documenta cómo se relacionan los componentes principales de Trotamundos, qué responsabilidades tienen y cómo intercambian información. Complementa las vistas de cada iteración ADD al reunirlas en una sola representación. Permite evaluar la relación entre disponibilidad, escalabilidad, rendimiento, interoperabilidad y seguridad.
 
 ## 2. Diagrama de componentes y conectores
+<img width="700" height="700" alt="Arquitectura de componentes Trotamundos" src="https://github.com/user-attachments/assets/6c10ba84-5bb1-4b88-b6ce-ab6d941de4ea" />
 
-<img width="1448" height="1086" alt="Arquitectura de la plataforma Trotamundos" src="https://github.com/user-attachments/assets/e0cfa7a5-7d4c-4ccd-b43d-d1caf092333b" />
+
 
 **Nota de interpretación:** es una vista lógica. La redundancia de instancias, el despliegue en dos regiones y la replicación de bases de datos se detallan en las iteraciones 1 y 4. Las bases de datos separadas respetan la decisión de microservicios; el esquema de la figura agrupa réplicas de Viajes para facilitar la lectura. Las flechas resumen relaciones relevantes y no describen la totalidad de las solicitudes posibles.
 
