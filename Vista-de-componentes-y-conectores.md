@@ -1,0 +1,74 @@
+# Vista de componentes y conectores — Trotamundos
+
+**Tipo de vista:** Componentes y conectores (C&C).  
+**Alcance:** Arquitectura lógica consolidada después de las iteraciones 1 a 5 de ADD.  
+**Responsable de la documentación:** De Caseres Gonzalo.  
+**Estado:** Diseño arquitectónico documentado; esta vista no certifica implementación.
+
+## 1. Propósito
+
+Esta vista documenta cómo se relacionan los componentes principales de Trotamundos, qué responsabilidades tienen y cómo intercambian información. Complementa las vistas de cada iteración ADD al reunirlas en una sola representación. Permite evaluar la relación entre disponibilidad, escalabilidad, rendimiento, interoperabilidad y seguridad.
+
+## 2. Diagrama de componentes y conectores
+
+<img width="3038" height="1073" alt="vista-componentes" src="https://github.com/user-attachments/assets/06a9a0d5-6140-4aa6-914a-c63ad55b7b5f" />
+
+
+**Nota de interpretación:** es una vista lógica. La redundancia de instancias, el despliegue en dos regiones y la replicación de bases de datos se detallan en las iteraciones 1 y 4. Las bases de datos separadas respetan la decisión de microservicios; el esquema de la figura agrupa réplicas de Viajes para facilitar la lectura. Las flechas resumen relaciones relevantes y no describen la totalidad de las solicitudes posibles.
+
+## 3. Componentes y responsabilidades
+
+| Componente | Responsabilidad principal |
+|---|---|
+| Aplicación web y aplicación móvil | Presentar el panel y permitir gestionar y consultar los viajes del usuario. |
+| Enrutador global y balanceador de carga | Enviar solicitudes a una región e instancia disponibles; contribuir al failover y al escalado. |
+| API Gateway | Proporcionar el punto de entrada a los servicios y aplicar un validador de intercepción. |
+| Servicio de Autenticación | Autenticar usuarios y emitir JWT. |
+| Servicio de Usuarios | Gestionar cuentas, permisos para compartir itinerarios y listas de remitentes permitidos. |
+| Servicio de Correo | Examinar buzones autorizados, aplicar filtros, detectar reservas y emitir eventos. |
+| Servicio de Integraciones | Integrar proveedores de transporte, alojamiento, agencias y redes sociales mediante adaptadores. |
+| Broker de mensajes | Desacoplar productores y consumidores de eventos y amortiguar picos de procesamiento. |
+| Servicio de Viajes | Gestionar reservas e itinerarios; consumir eventos, atender el panel y archivar viajes terminados. |
+| Caché del panel | Agilizar las lecturas frecuentes del panel; invalidarse al cambiar los datos relevantes. |
+| Servicio de Analítica | Procesar datos para consultas analíticas pesadas sin cargar las consultas operativas. |
+| Bases de datos propias | Almacenar datos del dominio de cada servicio; otros servicios no acceden directamente a ellas. |
+| Registro de accesos | Registrar intentos de acceso no autorizado, como parte del diseño de seguridad. |
+
+## 4. Conectores y mecanismos de comunicación
+
+| Comunicación | Mecanismo | Justificación |
+|---|---|---|
+| Web/móvil → entrada del sistema | HTTPS y solicitudes síncronas | Consulta y gestión interactiva de viajes. |
+| API Gateway → microservicios | HTTP/REST con validación de autenticación/autorización | Enrutamiento y control de acceso. |
+| Servicio de Correo → broker | Evento `ReservaDetectada` | Evitar que el procesamiento dependa de una respuesta síncrona de Viajes. |
+| Servicio de Integraciones → broker | Evento `ReservaActualizada` | Desacoplar actualizaciones y cancelaciones externas de su persistencia. |
+| Servicio de Usuarios → broker → Servicio de Correo | Evento `FiltrosActualizados` | Propagar cambios de filtros de remitentes. |
+| Broker → Servicio de Viajes | Entrega asíncrona de eventos | Absorber picos y procesar cambios de forma paralela e idempotente. |
+| Servicio de Viajes → caché / BD de Viajes | Lecturas, escrituras e invalidación | Implementar CQRS liviano con caché y réplicas de lectura. |
+| Correo / Integraciones → terceros | APIs externas a través de adaptadores | Aislar diferencias entre proveedores y facilitar incorporar otros nuevos. |
+| Datos de viajes → Analítica | Copia o alimentación de datos analíticos | Separar carga analítica de la operación de viajes. |
+
+## 5. Decisiones arquitectónicas reflejadas
+
+| Decisión | Manifestación en esta vista | Drivers destacados |
+|---|---|---|
+| [ADR-001](ADR-001-Estilo-microservicios) — Microservicios | Servicios separados, bases de datos propias y replicación | QA-4, QA-5 |
+| [ADR-002](ADR-002-Patron-publish-subscribe) — Publish-Subscribe | Broker y publicación/consumo de eventos | QA-1, QA-5 |
+| [ADR-003](ADR-003-Patron-adapter) — Adapter | Adaptadores para APIs de terceros y correo | QA-6, QA-7, QA-10 |
+| [ADR-004](ADR-004-Patron-cqrs-liviano) — CQRS liviano | Caché, lecturas desacopladas y réplicas | QA-2, QA-3, QA-4 |
+| [ADR-005](ADR-005-Patron-validador-de-intercepcion) — Validador de Intercepción | Autenticación y validadores en Gateway y servicios | QA-8, QA-9 |
+
+## 6. Consideraciones y límites de la vista
+
+- **Seguridad:** la autorización debe comprobarse tanto en la entrada como en el servicio que accede a la información. Para consultar un itinerario compartido se verifican las personas designadas.
+- **Consistencia:** los eventos pueden duplicarse; el Servicio de Viajes debe procesarlos de modo idempotente. Las lecturas desde caché y réplicas pueden tener demoras de propagación.
+- **Disponibilidad:** las instancias redundantes, las réplicas y el enrutamiento entre regiones son decisiones de diseño cuya efectividad deberá validarse con pruebas.
+- **Atributos no visibles por completo:** internacionalización, interacción con GPS y funcionalidades avanzadas requieren vistas o especificaciones adicionales.
+- **Módulo avanzado de la segunda entrega:** la opción A (recomendador) o B (chatbot) todavía figura como pendiente de selección en el análisis inicial; por ello no se incorpora como componente confirmado.
+
+## 7. Referencias internas
+
+- [Análisis inicial](An%C3%A1lisis-inicial)
+- [Iteración 1](Iteracion-1), [Iteración 2](Iteracion-2), [Iteración 3](Iteracion-3), [Iteración 4](Iteracion-4), [Iteración 5](Iteracion-5)
+- [Diagramas de secuencia](02-Diagramas-de-secuencia)
+
