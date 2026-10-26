@@ -2,7 +2,7 @@
 
 **Tipo de vista:** Componentes y conectores (C&C).  
 **Alcance:** Arquitectura lógica consolidada después de las iteraciones 1 a 5 de ADD.  
-**Responsable de la documentación:** De Caseres Gonzalo.  
+**Responsable de la documentación:** Geronimo, Gonzalo, Facundo, Juan Pedro  
 **Estado:** Diseño arquitectónico documentado; esta vista no certifica implementación.
 
 ## 1. Propósito
