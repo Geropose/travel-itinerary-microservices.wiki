@@ -136,5 +136,3 @@ El resto de los componentes de las iteraciones anteriores no cambia.
 | QA-8 | Cumplido | El correo se lee con permiso OAuth de solo lectura, los tokens están encriptados, no se guardan contraseñas y los accesos no autorizados se rechazan y registran. |
 | QA-9 | Cumplido | Solo el dueño y las personas designadas ven el itinerario; los demás intentos se rechazan y registran. |
 | QA-7 | Cumplido | La conexión con los proveedores de correo ya es segura. |
-
-**Próxima iteración:** [Iteración 6](Iteracion-6) — analítica y módulo avanzado (UC-7, UC-8).
