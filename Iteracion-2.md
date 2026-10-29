@@ -43,7 +43,7 @@ Desventajas:
 
 Ventajas:
 * El archivado no compite con el tráfico de los usuarios.
-* Es simple de implementar.
+* Simple de implementar.
 
 Desventajas:
 * Un viaje terminado puede seguir visible en el panel unas horas hasta que corre la tarea.
