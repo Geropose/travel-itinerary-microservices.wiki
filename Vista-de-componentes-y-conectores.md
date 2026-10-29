@@ -71,5 +71,5 @@ Esta vista documenta cómo se relacionan los componentes principales de Trotamun
 
 - [Análisis inicial](An%C3%A1lisis-inicial)
 - [Iteración 1](Iteracion-1), [Iteración 2](Iteracion-2), [Iteración 3](Iteracion-3), [Iteración 4](Iteracion-4), [Iteración 5](Iteracion-5)
-- [Diagramas de secuencia](02-Diagramas-de-secuencia)
+- [Diagramas de secuencia](Diagrama-de-secuencia)
 
