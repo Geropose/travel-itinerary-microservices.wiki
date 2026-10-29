@@ -46,7 +46,7 @@ El desacoplamiento por eventos permite que el Servicio de Correo continúe proce
 **Atributos de calidad relacionados:** QA-9 (seguridad de itinerarios), QA-2 (latencia de respuesta web), QA-4 (disponibilidad).  
 **Decisiones vinculadas:** ADR-004 y ADR-005.
 
-<img width="800" height="800" alt="secuencia-itinerario-compartido" src="https://github.com/user-attachments/assets/6918621a-145a-43c0-a697-ae5b91eaab3e" />
+<img width="800" alt="secuencia-itinerario-compartido" src="https://github.com/user-attachments/assets/6918621a-145a-43c0-a697-ae5b91eaab3e" />
 
 ### Flujo principal
 
