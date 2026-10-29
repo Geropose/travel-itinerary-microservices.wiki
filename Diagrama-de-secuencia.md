@@ -83,5 +83,5 @@ Los diagramas presentan recorridos representativos de diseño. Los mensajes inte
 ## 5. Referencias internas
 
 - [Análisis inicial](An%C3%A1lisis-inicial)
-- [Vista de componentes y conectores](01-Vista-de-componentes-y-conectores)
+- [Vista de componentes y conectores](Vista-de-componentes-y-conectores)
 - [Iteración 2](Iteracion-2), [Iteración 3](Iteracion-3), [Iteración 4](Iteracion-4), [Iteración 5](Iteracion-5)
