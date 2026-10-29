@@ -16,8 +16,7 @@ Los siguientes diagramas complementan la vista estática de componentes y conect
 **Atributos de calidad relacionados:** QA-1 (actualización dentro de cinco minutos), QA-5 (escalabilidad), QA-7 (interoperabilidad), QA-8 (acceso seguro al correo).  
 **Decisiones vinculadas:** ADR-002, ADR-003 y ADR-005.
 
-<img width="800" height="800" alt="secuencia-reserva-correo" src="https://github.com/user-attachments/assets/ee535e5c-5c57-493d-9d9d-666847dc3f00" />
-
+<img width="800" alt="secuencia-reserva-correo" src="https://github.com/user-attachments/assets/ee535e5c-5c57-493d-9d9d-666847dc3f00" />
 
 ### Flujo principal
 
