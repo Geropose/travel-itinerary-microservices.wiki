@@ -11,8 +11,7 @@ Esta vista documenta cómo se relacionan los componentes principales de Trotamun
 
 ## 2. Diagrama de componentes y conectores
 
-<img width="700" alt="Arquitectura de componentes Trotamundos" src="https://github.com/user-attachments/assets/6c10ba84-5bb1-4b88-b6ce-ab6d941de4ea" />
-
+<img width="700" alt="vista-cc" src="https://github.com/user-attachments/assets/c8103b09-9858-487b-8626-36467817ec9c" />
 
 
 **Nota de interpretación:** es una vista lógica. La redundancia de instancias, el despliegue en dos regiones y la replicación de bases de datos se detallan en las iteraciones 1 y 4. Las bases de datos separadas respetan la decisión de microservicios; el esquema de la figura agrupa réplicas de Viajes para facilitar la lectura. Las flechas resumen relaciones relevantes y no describen la totalidad de las solicitudes posibles.
