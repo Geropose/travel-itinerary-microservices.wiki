@@ -63,7 +63,7 @@ Esta vista documenta cómo se relacionan los componentes principales de Trotamun
 - **Seguridad:** la autorización debe comprobarse tanto en la entrada como en el servicio que accede a la información. Para consultar un itinerario compartido se verifican las personas designadas.
 - **Consistencia:** los eventos pueden duplicarse; el Servicio de Viajes debe procesarlos de modo idempotente. Las lecturas desde caché y réplicas pueden tener demoras de propagación.
 - **Disponibilidad:** las instancias redundantes, las réplicas y el enrutamiento entre regiones son decisiones de diseño cuya efectividad deberá validarse con pruebas.
-- **Atributos no visibles por completo:** internacionalización, interacción con GPS y funcionalidades avanzadas requieren vistas o especificaciones adicionales.
+- **Atributos no visibles por completo:** internacionalización, y funcionalidades avanzadas requieren vistas o especificaciones adicionales.
 - **Módulo avanzado de la segunda entrega:** la opción A (recomendador) o B (chatbot) todavía figura como pendiente de selección en el análisis inicial; por ello no se incorpora como componente confirmado.
 
 ## 7. Referencias internas
