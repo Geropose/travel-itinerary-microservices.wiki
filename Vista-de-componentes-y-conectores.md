@@ -33,6 +33,7 @@ Esta vista documenta cómo se relacionan los componentes principales de Trotamun
 | Servicio de Analítica | Procesar datos para consultas analíticas pesadas sin cargar las consultas operativas. |
 | Bases de datos propias | Almacenar datos del dominio de cada servicio; otros servicios no acceden directamente a ellas. |
 | Registro de accesos | Registrar intentos de acceso no autorizado, como parte del diseño de seguridad. |
+| Monitor de salud | Revisar periódicamente el estado de cada instancia y reiniciar o sacar de servicio las que no responden. |
 
 ## 4. Conectores y mecanismos de comunicación
 
