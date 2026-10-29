@@ -29,7 +29,7 @@ Desventajas:
 * Cada cambio obliga a volver a desplegar todo el sistema.
 
 **Estilo 2: Microservicios.** El sistema se divide en servicios pequeños e independientes, cada uno con
-su propia base de datos, que se comunican por APIs.
+su propia base de datos, que se comunican por API's.
 Ventajas:
 * Cada servicio escala por separado: en un pico se agregan instancias solo de lo que se necesita.
 * Si un servicio falla, los demás siguen funcionando.
@@ -42,7 +42,7 @@ Desventajas:
 
 ### Tácticas propuestas
 
-**Tactica 1: Redundancia (replicación de instancias)** — *Disponibilidad.* Cada servicio corre en varias instancias al mismo tiempo. Si una falla, las otras siguen atendiendo.
+**Táctica 1: Redundancia (replicación de instancias)** — *Disponibilidad.* Cada servicio corre en varias instancias al mismo tiempo. Si una falla, las otras siguen atendiendo.
 Ventajas:
 * La caída de una instancia no deja al usuario sin servicio.
 * Permite actualizar instancias de a una, sin cortar el servicio.
@@ -76,7 +76,7 @@ Desventajas:
 
 Elegimos **microservicios**. 
 Ya que los dos drivers principales de esta iteración (QA-4 y QA-5) exigen aislar fallas y escalar partes del sistema por separado, y las capas no permiten ninguna de las dos cosas.
-Ademas, el escaneo de correos y la integración con terceros tienen una carga muy distinta a la del panel de viajes: tiene sentido que escalen de forma independiente. Aceptamos el costo de una mayor complejidad.
+Además, el escaneo de correos y la integración con terceros tienen una carga muy distinta a la del panel de viajes: tiene sentido que escalen de forma independiente. Aceptamos el costo de una mayor complejidad.
 
 Las tres tácticas se aplican directamente sobre los microservicios. Decisión registrada en
 [ADR-001](ADR-001-Estilo-microservicios).
@@ -89,11 +89,11 @@ Las tres tácticas se aplican directamente sobre los microservicios. Decisión r
 | Aplicación móvil | Interfaz para usar Trotamundos desde el celular (CONST-1). |
 | Balanceador de carga | Reparte las solicitudes entre las instancias (táctica 3). |
 | API Gateway | Único punto de entrada, recibe las solicitudes de las aplicaciones y las envía al servicio que corresponde. |
-| Monitor de salud | Revisa el estado de cada instancia y reinicia las que fallan (tactica 2). |
+| Monitor de salud | Revisa el estado de cada instancia y reinicia las que fallan (táctica 2). |
 | Servicio de Usuarios | Cuentas, preferencias, whitelists y permisos para compartir itinerarios. |
 | Servicio de Correo | Escanea el correo de los usuarios y detecta reservas de viaje. |
 | Servicio de Viajes | Guarda las reservas y los viajes, arma el panel, archiva los viajes terminados. |
-| Servicio de Integraciones | Se comunica con aerolineas, hoteles, rentadoras y agencias de viajes. |
+| Servicio de Integraciones | Se comunica con aerolíneas, hoteles, rentadoras y agencias de viajes. |
 | Servicio de Analítica | Guarda una copia de los datos de viajes para las consultas pesadas del equipo de datos. |
 
 Cada servicio tiene su propia base de datos y corre en varias instancias (táctica 1).
