@@ -3,7 +3,7 @@
 Esta vista muestra cómo se divide el código de Trotamundos en módulos y qué módulos usan a otros. A
 diferencia de la [vista de componentes y conectores](Vista-de-componentes-y-conectores), no muestra qué
 pasa mientras el sistema funciona, sino cómo está organizado el código. Reúne los módulos que fuimos
-definiendo en las iteraciones 1 a 5.
+definiendo en las iteraciones 1 a 7.
 
 <img width="800" alt="vista-modulos" src="https://github.com/user-attachments/assets/b4dc105f-8fbb-493b-af35-e344875c006c" />
 
@@ -23,6 +23,7 @@ definiendo en las iteraciones 1 a 5.
 | Aplicaciones web y móvil | Pantallas del panel | Mostrar el panel y permitir la gestión manual de reservas. | 1, 4 |
 | Aplicaciones web y móvil | Archivos de idioma | Textos y formatos de cada idioma, separados del código. | 4 |
 | Aplicaciones web y móvil | Cache local | Guardar el último panel en el celular. | 4 |
+| Aplicaciones web y móvil | Ventana de chat | Mostrar el chat del asistente virtual y consultar por respuestas. | 7 |
 | API Gateway | Enrutamiento | Enviar cada solicitud al microservicio que corresponde. | 1 |
 | Servicio de Autenticación | Inicio de sesión, Credenciales, Emisión de JWT | Verificar al usuario, guardar las contraseñas encriptadas y generar el JWT. | 5 |
 | Servicio de Correo | Examinador | Decidir qué buzones revisar, priorizando a los usuarios con viajes próximos. | 2 |
@@ -34,12 +35,17 @@ definiendo en las iteraciones 1 a 5.
 | Servicio de Integraciones | Adaptadores de agencias y de redes sociales | Derivar problemas a la agencia y compartir itinerarios. | 3 |
 | Servicio de Integraciones | Configuración de proveedores | Datos de cada proveedor fuera del código. | 3 |
 | Servicio de Viajes | Consumidores de eventos | Tomar los eventos del broker e ignorar los repetidos. | 2 |
-| Servicio de Viajes | Gestor de viajes | Guardar y agrupar reservas, separar lecturas y escrituras, invalidar la cache. | 2, 4 |
+| Servicio de Viajes | Gestor de viajes | Guardar y agrupar reservas, separar lecturas y escrituras, invalidar la cache y publicar "ViajeActualizado". | 2, 4, 6 |
 | Servicio de Viajes | Tarea de archivado | Archivar los viajes terminados. | 2 |
 | Servicio de Usuarios | Cuentas y preferencias, Permisos de itinerarios, Filtros y whitelist | Datos del usuario, quién puede ver cada itinerario y sus remitentes seguros. | 1, 5 |
-| Servicio de Analítica | Consultas analíticas | Responder las consultas pesadas del equipo de datos. | 1 |
+| Servicio de Analítica | Anonimizador | Quitar los datos personales de los eventos antes de enviarlos a la base global. | 6 |
+| Servicio de Analítica | Procesadores Map-Reduce | Ejecutar consultas pesadas en paralelo sobre el histórico anonimizado. | 6 |
+| Servicio de Analítica | Consultas analíticas | Responder las consultas pesadas del equipo de datos. | 1, 6 |
+| Servicio de Asistente Virtual | Núcleo de conversación | Mantener el contexto, detectar la intención y elegir el plug-in. | 7 |
+| Servicio de Asistente Virtual | Reglas de intenciones | Configuración externa con palabras clave y respuestas por idioma. | 7 |
+| Servicio de Asistente Virtual | Plug-in (interfaz) y plug-ins (estado, reprogramación, problemas menores, derivación) | Resolver cada tipo de consulta de forma independiente y derivar los casos complejos. | 7 |
 | Módulos compartidos | Validador de Intercepción | Validar el JWT y los permisos. Lo usan el API Gateway y todos los microservicios. | 5 |
-| Módulos compartidos | Contratos de eventos | Formato de "ReservaDetectada", "ReservaActualizada" y "FiltrosActualizados". | 2, 5 |
+| Módulos compartidos | Contratos de eventos | Formato de "ReservaDetectada", "ReservaActualizada", "FiltrosActualizados" y "ViajeActualizado". | 2, 5, 6 |
 
 ## Relación con las decisiones
 
