@@ -35,10 +35,10 @@ Se complementa con tres tácticas de diseño:
 
 ## Consecuencias
 
-* **Bueno:** Cada plug-in se programa y se prueba por separado, y el prototipo puede empezar con pocos.
+* **Bueno:** Cada plug-in se programa y prueba por separado; detectar la intención con reglas toma ~10 ms y responder consultas de estado o problemas menores tarda entre 50 y 300 ms (< 3 s de QA-12).
 * **Bueno:** Los datos de los viajes no salen del sistema (QA-9).
 * **Malo:** El núcleo es crítico: si falla, no responde ningún plug-in.
-* **Malo:** Detectar intenciones con reglas no entiende frases inesperadas; esas consultas terminan derivadas a la agencia.
+* **Malo:** Detectar intenciones con reglas no entiende frases inesperadas (deriva a la agencia tras 2 intentos fallidos) y, si una reprogramación ante un proveedor supera los 3 s, la ventana de chat debe consultar cada 2 s.
 
 ## Pros y contras de las opciones
 
