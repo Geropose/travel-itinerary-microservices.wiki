@@ -22,6 +22,7 @@ Trotamundos tiene que estar disponible casi todo el tiempo (máximo 5 minutos de
 
 1. Capas.
 2. Arquitectura basada en Microservicios.
+3. Orientación a servicios (SOA).
 
 ## Decisión
 
@@ -51,6 +52,12 @@ Para satisfacer la disponibilidad y escalabilidad se complementa con tres tácti
 * Bueno, porque desacopla el ciclo de vida y la base de datos de cada componente.
 * Malo, porque introduce latencia de red y complejidad en la infraestructura.
 
+### Orientación a servicios (SOA)
+* Bueno, porque los servicios se pueden reutilizar y el bus central resuelve la comunicación.
+* Malo, porque el bus central es un punto único de falla y un cuello de botella en los picos.
+* Malo, porque los servicios son grandes y escalan con menos detalle que los microservicios.
+
 ## Más información
 
 * Documentado en: [Iteración 1](Iteracion-1)
+* Tácticas con ADR propio: [[ADR-006](https://github.com/facubelmonte/Trabajo-especial-trotamundos/wiki/ADR-001-Estilo-microservicios/ADR-006-Tactica-redundancia-activa)](ADR-006-Tactica-redundancia-activa), [[ADR-007](https://github.com/facubelmonte/Trabajo-especial-trotamundos/wiki/ADR-001-Estilo-microservicios/ADR-007-Tactica-ping-echo)](ADR-007-Tactica-ping-echo), [[ADR-008](https://github.com/facubelmonte/Trabajo-especial-trotamundos/wiki/ADR-001-Estilo-microservicios/ADR-008-Tactica-balanceador-de-carga)](ADR-008-Tactica-balanceador-de-carga).
