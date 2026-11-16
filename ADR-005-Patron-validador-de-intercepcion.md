@@ -34,10 +34,10 @@ Se complementa con tres tácticas de diseño:
 
 ## Consecuencias
 
-* **Bueno:** Los accesos no autorizados se rechazan antes de llegar a los datos y quedan registrados.
-* **Bueno:** Trotamundos nunca guarda la contraseña del correo del usuario.
-* **Malo:** Validar en el gateway y en cada servicio suma latencia en cada solicitud.
-* **Malo:** El Servicio de Autenticación es crítico y hay que replicarlo.
+* **Bueno:** El 100 % de las solicitudes se valida en el gateway y en cada servicio antes de llegar a los datos; los intentos no autorizados se rechazan y se registran de forma asíncrona en milisegundos (< 1 s de QA-9).
+* **Bueno:** Trotamundos nunca guarda la contraseña del correo del usuario (OAuth de solo lectura, QA-8).
+* **Malo:** Validar el JWT sin usar la red (~1 ms por validador) y consultar el permiso (~20 ms) suma ~25 ms por solicitud (aun así muy por debajo del tope de 200 ms de QA-9).
+* **Malo:** Los JWT duran 15 minutos para acotar el margen ante permisos revocados, y el Servicio de Autenticación es crítico (requiere réplicas activas).
 
 ## Pros y contras de las opciones
 
