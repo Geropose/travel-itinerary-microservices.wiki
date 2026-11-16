@@ -179,5 +179,21 @@ integración futura (QA-10).
 Cada escenario tiene una prioridad **(importancia para el negocio, dificultad técnica)**, con valores
 H (alta), M (media) y L (baja).
 
+## 7. Supuestos para verificar las medidas
+
+Para comprobar en el Paso 7 de cada iteración si se cumple cada medida, usamos estos supuestos de carga:
+
+| Supuesto | Valor |
+|---|---|
+| Usuarios usando la aplicación al mismo tiempo en un pico | 10 % de los 2 millones de activos semanales = 200.000 |
+| Solicitudes de cada usuario activo | 1 cada 10 segundos, es decir, 20.000 solicitudes por segundo en el pico |
+| Solicitudes que atiende una instancia de un microservicio | 500 por segundo |
+| Cuentas con un viaje en los próximos 7 días o en curso | 10 % de 15 millones = 1,5 millones |
+| Buzones de proveedores que avisan los correos nuevos (Gmail, Outlook) | 80 % de 15 millones = 12 millones |
+| Reservas afectadas por cada vuelo cancelado | 10 |
+| Latencia de red entre el usuario y su región | 100 ms |
+| Latencia extra si el usuario está en otra región | 150 ms |
+| Disponibilidad pedida por QA-4 | 5 minutos por mes, aproximadamente 99,99 % |
+
 
 <img width="480" alt="arbol-utilidad" src="https://github.com/user-attachments/assets/b214da23-ac21-4ea4-88c0-664bc2b52b3d" />
