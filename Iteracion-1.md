@@ -89,8 +89,7 @@ Elegimos **microservicios**.
 Ya que los dos drivers principales de esta iteración (QA-4 y QA-5) exigen aislar fallas y escalar partes del sistema por separado, y las capas no permiten ninguna de las dos cosas.
 Descartamos la orientación a servicios porque su bus central es un punto único de falla y un cuello de botella en los picos, justo lo que QA-4 y QA-5 no toleran. Además, el escaneo de correos y la integración con terceros tienen una carga muy distinta a la del panel de viajes: tiene sentido que escalen de forma independiente. Aceptamos el costo de una mayor complejidad.
 
-Las tres tácticas se aplican directamente sobre los microservicios. Decisión registrada en
-[ADR-001](ADR-001-Estilo-microservicios).
+Las tres tácticas se aplican directamente sobre los microservicios. Decisiones registradas en [ADR-001](ADR-001-Estilo-microservicios), [ADR-006](ADR-006-Tactica-redundancia-activa), [ADR-007](ADR-007-Tactica-ping-echo) y [ADR-008](ADR-008-Tactica-balanceador-de-carga).
 
 ## Paso 5: Instanciación de componentes
 
