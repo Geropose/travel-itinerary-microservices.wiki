@@ -5,7 +5,7 @@ diferencia de la [vista de componentes y conectores](Vista-de-componentes-y-cone
 pasa mientras el sistema funciona, sino cómo está organizado el código. Reúne los módulos que fuimos
 definiendo en las iteraciones 1 a 7.
 
-<img width="3200" height="2440" alt="vista-modulosNueva" src="https://github.com/user-attachments/assets/5b7139f1-bb98-4e77-a898-3ef27ee940f3" />
+<img width="3200" alt="vista-modulosNueva" src="https://github.com/user-attachments/assets/5b7139f1-bb98-4e77-a898-3ef27ee940f3" />
 
 
 ## Leyenda
