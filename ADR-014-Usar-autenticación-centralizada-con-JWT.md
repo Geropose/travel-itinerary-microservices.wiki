@@ -1,6 +1,6 @@
 # ADR-014: Usar autenticación centralizada con JWT
 
-* **Estado:** Propuesto
+* **Estado:** Aceptado
 * **Fecha:** 2026-11-15
 * **Decisores:** Geronimo, Gonzalo, Facundo, Juan Pedro
 * **Iteración:** 5 · **Drivers:** QA-8, QA-9
@@ -30,7 +30,7 @@ Opción elegida: **Servicio de Autenticación que genera un JWT**, porque el usu
 ## Consecuencias
 
 * **Bueno:** Validar el token no usa la red: la verificación completa suma unos 25 ms (QA-9).
-* **Bueno:** Las contraseñas de Trotamundos están en un solo servicio, guardadas encriptadas (QA-8).
+* **Bueno:** Las contraseñas de Trotamundos están en un solo servicio, guardadas con hash: ni el propio sistema puede leerlas (QA-8).
 * **Malo:** Si el Servicio de Autenticación se cae, nadie puede iniciar sesión, así que también se replica.
 * **Malo:** Si se le quita un permiso a un usuario, su token sigue sirviendo hasta que vence (como máximo 15 minutos).
 
