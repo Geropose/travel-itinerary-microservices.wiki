@@ -73,10 +73,20 @@ Desventajas:
 * Agrega complejidad: hay que mantener la cache y las réplicas actualizadas.
 * El panel puede mostrar el dato anterior por unos segundos después de un cambio.
 
+**Patrón 3: Service Data Replication.** Se crea un servicio aparte solo para el panel, con su propia base de datos de lectura. El Servicio de Viajes publica cada cambio en el broker y el servicio del panel lo copia en su base.
+
+Ventajas:
+* Las lecturas quedan totalmente separadas: el panel no toca la base del Servicio de Viajes.
+* La base del panel se arma con el formato exacto que muestra la pantalla.  
+
+Desventajas:
+* Agrega un microservicio y una base de datos más para operar.
+* Hay que programar la sincronización por eventos: si se pierde uno, el panel queda desactualizado.
+* Cuesta más que las read replicas, que la base de datos ya ofrece sin programar.
+
 ### Justificación de la elección
 
-Elegimos **CQRS liviano**. Con cliente-servidor, la base de datos de viajes queda como cuello de botella en los picos y como punto único de falla. Separando lecturas y escrituras, el panel se lee de la cache y de las read replicas, y la base principal solo recibe escrituras.
-
+Elegimos **CQRS liviano**. Con cliente-servidor, la base de datos de viajes queda como cuello de botella en los picos y como punto único de falla. Separando lecturas y escrituras, el panel se lee de la cache y de las read replicas, y la base principal solo recibe escrituras. Descartamos Service Data Replication porque suma un servicio y una base que hay que sincronizar a mano, cuando la cache y las read replicas logran lo mismo con menos trabajo.
 Además, encaja con la Iteración 2: cuando el Servicio de Viajes consume un evento de cambio, hace una invalidación inmediata de cache del panel de ese usuario, y la siguiente consulta trae el dato actualizado.
 
 Las tres tácticas se aplican directamente: el panel se guarda en una cache en memoria distribuida, la base de datos de viajes tiene read replicas y el sistema se despliega con redundancia geográfica. Decisión registrada en [ADR-004](ADR-004-Patron-cqrs-liviano).
@@ -131,16 +141,17 @@ Los demás microservicios también se despliegan en las dos regiones. El resto d
 - Después de un cambio, la read replica puede tardar un momento en actualizarse, así que el panel puede mostrar el dato anterior por unos segundos.
 - Las escrituras de usuarios lejanos tardan más, porque viajan hasta la región de la base principal.
 - La primera consulta de cada usuario no está en la cache y es más lenta.
+- Cerca del 90 % de las consultas se responde desde la cache; solo 1 de cada 10 llega a las read replicas.
 
 ### Estado de los drivers
 
-| Driver | Estado | Comentario |
-|---|---|---|
-| UC-4 | Cumplido | Las altas, cambios y bajas manuales se escriben en la base principal e invalidan la cache. |
-| QA-2 | Cumplido | El panel se responde desde la cache de la región más cercana. |
-| QA-3 | Cumplido | El móvil muestra el último panel guardado apenas se abre la app. |
-| QA-11 | Cumplido | Los textos y formatos están en configuración externa por idioma y el sistema corre en dos regiones. |
-| QA-5 | Cumplido | En los picos, el panel se lee de la cache y de las read replicas, y los servicios escalan agregando instancias. |
-| QA-4 | Cumplido | Las bases de datos tienen read replicas y, si cae una región, se hace failover a la otra. |
+| Driver | Estado | Comentario | Verificación contra la medida |
+|---|---|---|---|
+| UC-4 | Cumplido | Las altas, cambios y bajas manuales se escriben en la base principal e invalidan la cache. | No tiene medida. |
+| QA-2 | Cumplido | El panel se responde desde la cache de la región más cercana. | Medida: menos de 800 ms. Desde la cache: red 100 ms + gateway 20 ms + cache 10 ms, alrededor de 150 ms. Desde la read replica: alrededor de 300 ms. |
+| QA-3 | Cumplido | El móvil muestra el último panel guardado apenas se abre la app. | Medida: menos de 1,4 s. El panel guardado en el teléfono se muestra sin esperar a la red; estimamos 1 s para abrir la app y dibujarlo. Se mide en el prototipo. |
+| QA-11 | Cumplido en diseño | Los textos y formatos están en configuración externa por idioma y el sistema corre en dos regiones. | Medida: tarea en menos de 2 min y menos de 5 % de errores. Se mide en el prototipo con pruebas de usuarios. |
+| QA-5 | Cumplido | En los picos, el panel se lee de la cache y de las read replicas, y los servicios escalan agregando instancias. | En el pico llegan 20.000 solicitudes/s. Con el 90 % resuelto en la cache, a las read replicas llegan 2.000/s, repartidas entre las dos regiones. |
+| QA-4 | Cumplido | Las bases de datos tienen read replicas y, si cae una región, se hace failover a la otra. | Medida: máximo 5 min por mes. Caída de una instancia: 15 s, sin efecto para el usuario. Caída de la base principal: la réplica pasa a principal en 1 min. Caída de un centro de datos: el enrutador lo detecta en 30 s y redirige. Aun con una falla grande por mes, quedan unos 2 min. |
 
 **Próxima iteración:** [Iteración 5](Iteracion-5) — seguridad y privacidad (UC-2, QA-8, QA-9).
