@@ -21,6 +21,7 @@ Trotamundos procesa información personal: los correos de los usuarios y sus iti
 
 1. Proxy.
 2. Validador de Intercepción.
+3. Gateway (control solo en el API Gateway).
 
 ## Decisión
 
@@ -50,6 +51,12 @@ Se complementa con tres tácticas de diseño:
 * Bueno, porque registra cada intento rechazado.
 * Malo, porque si está mal configurado puede bloquear accesos válidos.
 
+### Gateway
+* Bueno, porque valida una sola vez y suma menos latencia.
+* Malo, porque si alguien saltea el gateway, los datos quedan sin protección.
+* Malo, porque no cumple con la defensa en profundidad.
+
 ## Más información
 
 * Documentado en: [Iteración 5](Iteracion-5)
+* Tácticas con ADR propio: [[ADR-014](https://github.com/facubelmonte/Trabajo-especial-trotamundos/wiki/ADR-005-Patron-validador-de-intercepcion/ADR-014-Tactica-autenticacion-centralizada-jwt)](ADR-014-Tactica-autenticacion-centralizada-jwt), [[ADR-015](https://github.com/facubelmonte/Trabajo-especial-trotamundos/wiki/ADR-005-Patron-validador-de-intercepcion/ADR-015-Tactica-acceso-al-correo-con-oauth)](ADR-015-Tactica-acceso-al-correo-con-oauth).
