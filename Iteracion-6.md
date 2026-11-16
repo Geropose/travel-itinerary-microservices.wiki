@@ -148,4 +148,4 @@ La copia periódica de la Iteración 1 deja de usarse. El resto de los component
 | QA-2 | Cumplido | Las consultas pesadas usan su propia base y no afectan al panel. | Medida: menos de 800 ms. Usuario en su región: igual que en la Iteración 4 (150 a 300 ms). Usuario de viaje en otra región: 150 ms más, como máximo 450 ms. |
 | QA-5 | Cumplido | Las consultas pesadas escalan agregando procesadores Map-Reduce. | Suponemos 180 millones de reservas en el histórico (15 millones de cuentas, 4 reservas por año, 3 años). Un procesador recorre 1 millón por minuto: con 50 procesadores, una consulta completa tarda unos 4 minutos. |
 
-**Próxima iteración:** [Iteración 7] — asistente virtual (UC-8, UC-6, QA-12, QA-4, QA-9).
+**Próxima iteración:** [Iteración 7](Iteracion-7) — asistente virtual (UC-8, UC-6, QA-12, QA-4, QA-9).
