@@ -30,7 +30,7 @@ Opción elegida: **Publish-Subscribe**, porque desacopla a quien detecta la rese
 
 Se complementa con tres tácticas de diseño:
 1. **Introducir concurrencia:** Varios procesadores de correo y varios consumidores de eventos trabajan en paralelo.
-2. **Priorizar eventos:** Los buzones de usuarios con viajes próximos se examinan más seguido.
+2. **Priorizar eventos y notificaciones push:** Los buzones de proveedores que avisan los correos nuevos no se consultan, y del resto se examinan más seguido los de usuarios con viajes próximos.
 3. **Planificar recursos:** El archivado de viajes terminados es una tarea programada nocturna.
 
 ## Consecuencias
