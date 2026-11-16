@@ -180,7 +180,7 @@ Cada escenario tiene una prioridad **(importancia para el negocio, dificultad t√
 H (alta), M (media) y L (baja).
 
 
-<img width="1780" height="2120" alt="utilitytree" src="https://github.com/user-attachments/assets/48376c2b-12d8-4f24-a574-4835415acff2" />
+<img width="1780" alt="utilitytree" src="https://github.com/user-attachments/assets/48376c2b-12d8-4f24-a574-4835415acff2" />
 
 
 ## 7. Supuestos para verificar las medidas
