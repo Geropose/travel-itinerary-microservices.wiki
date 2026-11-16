@@ -25,21 +25,19 @@ mensajes) y la Iteración 4 (dos regiones, cache y read replicas).
 | Nodo | Qué corre | Drivers |
 |---|---|---|
 | Navegador web / Celular | La aplicación web y la aplicación móvil (con su cache local). | CONST-1, QA-3 |
-| Enrutador global (DNS) | Envía a cada usuario a la región más cercana y, si una cae, a la otra. | QA-4, QA-11 |
+| Enrutador global (DNS) | Envía a cada usuario a su región de origen. | CONST-6, QA-11 |
 | Balanceador de carga | Reparte las solicitudes entre los servidores del API Gateway. | QA-4, QA-5 |
 | Servidores del API Gateway | El API Gateway con el Validador de Intercepción, en varias instancias. | QA-5, QA-8 |
-| Cluster de servidores de aplicación | Los seis microservicios, cada uno en varias instancias. Se agregan instancias en los picos. | QA-4, QA-5 |
+| Cluster de servidores de aplicación | Los siete microservicios (Usuarios, Autenticación, Correo, Viajes, Integraciones, Analítica y Asistente Virtual), cada uno en varias instancias. Se agregan instancias en los picos. | QA-4, QA-5 |
 | Broker de mensajes | El broker, en 3 instancias para no perder eventos si una falla. | QA-1, QA-5 |
 | Cache del panel | La cache en memoria distribuida del panel, una por región. | QA-2 |
 | Monitor de salud | Revisa las instancias y reinicia las que no responden. | QA-4 |
-| BD principales (Región 1) | Las bases de datos de cada servicio; reciben todas las escrituras. | UC-4 |
-| BD Viajes read replica | Réplicas de lectura del panel, una en cada región. | QA-2, QA-5 |
-| Réplicas de las BD (Región 2) | Copias de todas las bases; si cae la Región 1, pasan a ser las principales. | QA-4 |
+| BD principales (cada región) | Las bases de datos de cada servicio con los usuarios de esa región; reciben sus escrituras. | UC-4, CONST-6 |
+| Read replicas (otro centro de datos de la misma región) | Responden las lecturas y, si falla la principal, pasan a ser la principal. | QA-2, QA-4, QA-5 |
 
 ## Aclaraciones
 
-- Las dos regiones tienen los mismos nodos. Las escrituras de la Región 2 viajan a la Región 1, donde están
-  las bases principales.
+- Las dos regiones tienen los mismos nodos. Cada región guarda solo los datos de sus usuarios (CONST-6) y su respaldo está en un segundo centro de datos de la misma región.
 - Cada microservicio tiene su propia base de datos; en el diagrama se dibujan agrupadas para que se lea mejor.
 - Los servicios de Correo e Integraciones se conectan por internet con los sistemas externos desde las dos
   regiones.
