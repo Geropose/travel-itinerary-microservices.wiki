@@ -35,7 +35,7 @@ Se complementa con tres tácticas de diseño:
 
 ## Consecuencias
 
-* **Bueno:** Las consultas pesadas no le suman carga a las bases que usa el panel (QA-2).
+* **Bueno:** Las consultas pesadas no le suman carga al panel, que sigue respondiendo en 175 a 325 ms (< 800 ms de QA-2); sobre un histórico estimado de 180 millones de reservas (15 M cuentas × 4 reservas/año × 3 años), 50 procesadores Map-Reduce a 1 M/min terminan una consulta en ~4 minutos.
 * **Bueno:** Los datos de analítica llegan con minutos de atraso y no tienen información personal (CONST-6).
 * **Malo:** La base de analítica guarda todo el histórico y crece mucho.
 * **Malo:** Un dato puede tardar unos minutos en aparecer en analítica.
