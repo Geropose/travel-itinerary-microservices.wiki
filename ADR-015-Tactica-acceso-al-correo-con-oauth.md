@@ -28,7 +28,7 @@ Opción elegida: **OAuth de solo lectura**, porque el usuario le da permiso a Tr
 
 ## Consecuencias
 
-* **Bueno:** Trotamundos nunca conoce la contraseña del correo (QA-8).
+* **Bueno:** Trotamundos nunca conoce la contraseña del correo (QA-8); al conectar una cuenta nueva, el Examinador la revisa con prioridad máxima en el primer minuto y procesa los primeros correos en menos de 2 min (< 5 min de QA-7).
 * **Bueno:** Si alguien roba un token, solo puede leer, no enviar ni borrar correos.
 * **Malo:** Cada proveedor de correo tiene su propia forma de dar el permiso, así que cada adaptador de correo la implementa.
 * **Malo:** Si el usuario quita el permiso, Trotamundos deja de recibir sus reservas hasta que lo vuelva a dar.
