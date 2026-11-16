@@ -1,6 +1,6 @@
 # ADR-012: Usar read replicas en la base de datos de viajes
 
-* **Estado:** Propuesto
+* **Estado:** Aceptado
 * **Fecha:** 2026-11-15
 * **Decisores:** Geronimo, Gonzalo, Facundo, Juan Pedro
 * **Iteración:** 4 · **Drivers:** QA-4, QA-5
@@ -25,6 +25,8 @@ La base de datos de viajes recibe las escrituras (reservas nuevas, cambios, gest
 ## Decisión
 
 Opción elegida: **Read replicas**, porque la base principal recibe solo las escrituras y las réplicas responden las lecturas. Hay una read replica en cada región. Si la base principal falla, una réplica pasa a ser la principal (failover) en alrededor de 1 minuto.
+
+En la [Iteración 6](Iteracion-6) esta decisión se ajusta por la residencia de datos (CONST-6): cada región tiene su propia base principal y su read replica está en otro centro de datos de la misma región ([ADR-017](ADR-017-Tactica-separar-datos-por-region)).
 
 ## Consecuencias
 
