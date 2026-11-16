@@ -60,4 +60,4 @@ Se complementa con tres tácticas de diseño:
 ## Más información
 
 * Documentado en: [Iteración 4](Iteracion-4)
-* Tácticas con ADR propio: [[ADR-011](https://github.com/facubelmonte/Trabajo-especial-trotamundos/wiki/ADR-004-Patron-cqrs-liviano/ADR-011-Tactica-caching-en-memoria-distribuida)](ADR-011-Tactica-caching-en-memoria-distribuida), [[ADR-012](https://github.com/facubelmonte/Trabajo-especial-trotamundos/wiki/ADR-004-Patron-cqrs-liviano/ADR-012-Tactica-read-replicas)](ADR-012-Tactica-read-replicas), [[ADR-013](https://github.com/facubelmonte/Trabajo-especial-trotamundos/wiki/ADR-004-Patron-cqrs-liviano/ADR-013-Tactica-redundancia-geografica)](ADR-013-Tactica-redundancia-geografica).
+* Tácticas con ADR propio: [ADR-011](ADR-011-Tactica-caching-en-memoria-distribuida), [ADR-012](ADR-012-Tactica-read-replicas), [ADR-013](ADR-013-Tactica-redundancia-geografica).
