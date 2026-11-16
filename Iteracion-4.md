@@ -89,7 +89,7 @@ Desventajas:
 Elegimos **CQRS liviano**. Con cliente-servidor, la base de datos de viajes queda como cuello de botella en los picos y como punto único de falla. Separando lecturas y escrituras, el panel se lee de la cache y de las read replicas, y la base principal solo recibe escrituras. Descartamos Service Data Replication porque suma un servicio y una base que hay que sincronizar a mano, cuando la cache y las read replicas logran lo mismo con menos trabajo.
 Además, encaja con la Iteración 2: cuando el Servicio de Viajes consume un evento de cambio, hace una invalidación inmediata de cache del panel de ese usuario, y la siguiente consulta trae el dato actualizado.
 
-Las tres tácticas se aplican directamente: el panel se guarda en una cache en memoria distribuida, la base de datos de viajes tiene read replicas y el sistema se despliega con redundancia geográfica. Decisión registrada en [ADR-004](ADR-004-Patron-cqrs-liviano).
+Las tres tácticas se aplican directamente: el panel se guarda en una cache en memoria distribuida, la base de datos de viajes tiene read replicas y el sistema se despliega con redundancia geográfica. Decisiones registradas en [ADR-004](ADR-004-Patron-cqrs-liviano), [ADR-011](ADR-011-Tactica-caching-en-memoria-distribuida), [ADR-012](ADR-012-Tactica-read-replicas) y [ADR-013](ADR-013-Tactica-redundancia-geografica).
 
 ## Paso 5: Instanciación de componentes
 
