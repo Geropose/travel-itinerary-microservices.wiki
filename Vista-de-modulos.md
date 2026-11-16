@@ -55,3 +55,5 @@ definiendo en las iteraciones 1 a 7.
   compartido, así las reglas de seguridad se escriben una sola vez y se reutilizan en todos los servicios.
 - **[ADR-001](ADR-001-Estilo-microservicios) (Microservicios):** cada microservicio es un paquete separado y
   no usa módulos internos de otro. Solo comparten el Validador y los contratos de eventos.
+- **[ADR-016](ADR-016-Patron-service-data-replication) (Service Data Replication):** el Servicio de Analítica mantiene su propia base a partir del evento `ViajeActualizado`, ya anonimizado en cada región (UC-7, CONST-6).
+- **[ADR-018](ADR-018-Patron-plug-in) (Plug-in):** cada tipo de consulta del asistente virtual es un módulo independiente que implementa la interfaz del núcleo (UC-8, QA-12).
