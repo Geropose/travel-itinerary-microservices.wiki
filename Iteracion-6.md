@@ -107,7 +107,7 @@ La copia periódica de la Iteración 1 deja de usarse. El resto de los component
 
 ## Paso 6: Diagrama de la arquitectura
 
-*Diagrama pendiente.*
+<img width="3200" height="2160" alt="iteracion6Nueva-corregida" src="https://github.com/user-attachments/assets/576acc89-ed4a-4a73-b9c1-96e490569aea" />
 
 ### Leyenda
 
