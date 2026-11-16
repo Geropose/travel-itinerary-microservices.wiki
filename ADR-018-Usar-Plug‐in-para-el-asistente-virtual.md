@@ -1,6 +1,6 @@
 # ADR-018: Usar Plug-in para el asistente virtual
 
-* **Estado:** Propuesto
+* **Estado:** Aceptado
 * **Fecha:** 2026-11-15
 * **Decisores:** Geronimo, Gonzalo, Facundo, Juan Pedro
 * **Iteración:** 7 · **Drivers:** UC-8, UC-6, QA-12, QA-4, QA-9
