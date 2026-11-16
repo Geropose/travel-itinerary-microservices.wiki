@@ -68,9 +68,9 @@ Esta vista documenta cómo se relacionan los componentes principales de Trotamun
 
 - **Seguridad:** la autorización debe comprobarse tanto en la entrada como en el servicio que accede a la información. Para consultar un itinerario compartido se verifican las personas designadas.
 - **Consistencia:** los eventos pueden duplicarse; el Servicio de Viajes debe procesarlos de modo idempotente. Las lecturas desde caché y réplicas pueden tener demoras de propagación.
-- **Disponibilidad:** las instancias redundantes, las réplicas y el enrutamiento entre regiones son decisiones de diseño cuya efectividad deberá validarse con pruebas.
+- **Disponibilidad:** las instancias redundantes y las read replicas en otro centro de datos de la misma región son decisiones de diseño cuya efectividad deberá validarse con pruebas. Si cae una región entera, sus usuarios quedan sin servicio hasta que se recupere (Iteración 6).
 - **Atributos no visibles por completo:** internacionalización y funcionalidades avanzadas requieren vistas o especificaciones adicionales.
-- **Asistente virtual (UC-8):** se diseñó en la Iteración 7 y se incorpora a esta vista con los diagramas nuevos.
+- **Iteraciones 6 y 7:** la analítica anonimizada y el asistente virtual ya están en las tablas de esta vista; falta sumarlos al diagrama.
 
 ## 7. Referencias internas
 - [Análisis inicial](An%C3%A1lisis-inicial)
