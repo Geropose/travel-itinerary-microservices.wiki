@@ -179,6 +179,10 @@ integración futura (QA-10).
 Cada escenario tiene una prioridad **(importancia para el negocio, dificultad técnica)**, con valores
 H (alta), M (media) y L (baja).
 
+
+<img width="480" alt="arbol-utilidad" src="https://github.com/user-attachments/assets/b214da23-ac21-4ea4-88c0-664bc2b52b3d" />
+
+
 ## 7. Supuestos para verificar las medidas
 
 Para comprobar en el Paso 7 de cada iteración si se cumple cada medida, usamos estos supuestos de carga:
@@ -196,4 +200,3 @@ Para comprobar en el Paso 7 de cada iteración si se cumple cada medida, usamos 
 | Disponibilidad pedida por QA-4 | 5 minutos por mes, aproximadamente 99,99 % |
 
 
-<img width="480" alt="arbol-utilidad" src="https://github.com/user-attachments/assets/b214da23-ac21-4ea4-88c0-664bc2b52b3d" />
