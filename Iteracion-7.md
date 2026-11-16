@@ -119,6 +119,8 @@ Los plug-ins llaman a los demás servicios con el JWT del usuario, así que solo
 - **Rectángulo con borde rojo:** Validador de Intercepción.
 - **Hoja con esquina doblada:** configuración externa.
 - **Flecha continua:** solicitud síncrona por HTTP/REST.
+- **Flecha con dos puntas:** comunicación en ambos sentidos.
+- **"×N":** el componente corre en varias instancias, o hay un adaptador por cada tercero.
 
 ### Tabla de responsabilidades
 
