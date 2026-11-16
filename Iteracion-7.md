@@ -108,7 +108,7 @@ Los plug-ins llaman a los demás servicios con el JWT del usuario, así que solo
 
 ## Paso 6: Diagrama de la arquitectura
 
-*Diagrama pendiente.*
+<img width="3200" height="2040" alt="iteracion7imagen" src="https://github.com/user-attachments/assets/74078fd7-f350-4c72-96e0-40aed04d6828" />
 
 ### Leyenda
 
