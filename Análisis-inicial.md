@@ -21,7 +21,7 @@ integración futura (QA-10).
 - **UC-5: Ciclo de vida del viaje:** los elementos del panel deben poder agruparse por viaje y, una vez que el viaje se completa, deben archivarse o eliminarse automáticamente de la vista principal.
 - **UC-6: Resolución de problemas:** el sistema debe integrarse con la agencia de viajes preferida del usuario para facilitar una rápida resolución de problemas.
 - **UC-7: Analítica de datos:** el sistema debe recopilar datos analíticos de los viajes (tendencias, destinos, cancelaciones) para su monetización por parte del equipo de datos, lo que implica ejecutar consultas analíticas pesadas.
-- **UC-8: Módulo avanzado (2.ª entrega):** Opción A (sistema de recomendación) u Opción B (chatbot). *A definir.*
+- **UC-8: Asistente virtual (chatbot):** el sistema debe ofrecer un bot conversacional integrado que actúe como primer nivel de soporte para gestionar reprogramaciones, consultas de estado y problemas menores, derivando a la agencia de viajes preferida del usuario únicamente los casos complejos.
 
 ## 2. Atributos de calidad (QA)
 
