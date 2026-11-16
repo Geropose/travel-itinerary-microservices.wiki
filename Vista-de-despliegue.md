@@ -5,7 +5,7 @@ Reúne lo decidido en la Iteración 1 (réplicas, balanceador y monitor de salud
 mensajes), la Iteración 4 (dos regiones, cache y read replicas), la Iteración 6 (datos personales por región
 y analítica anonimizada) y la Iteración 7 (Asistente Virtual).
 
-<img width="800" alt="vista-despliegue" src="https://github.com/user-attachments/assets/7e17d22c-38e0-49f2-987a-f6a4dc97e236" />
+<img width="3200" height="2400" alt="vista-despliegueNueva-corregida" src="https://github.com/user-attachments/assets/41f98043-ddd3-4a2f-a8e7-600200371cc1" />
 
 ## Leyenda
 
