@@ -72,9 +72,20 @@ Desventajas:
 * La reserva no aparece en el instante: hay una pequeña demora hasta que se consume el evento.
 * Un mismo evento puede llegar dos veces; el Servicio de Viajes tiene que ignorar los repetidos.
 
+**Patrón 3: Shared data (base de datos compartida).** El Servicio de Correo y el Servicio de Integraciones escriben las reservas directamente en la base de datos del Servicio de Viajes.
+
+Ventajas:
+* No hay llamadas entre servicios ni broker: la reserva se guarda al instante.
+* Es simple de programar.
+
+Desventajas:
+* Rompe la regla de la Iteración 1: cada microservicio tiene su propia base de datos y ningún otro accede a ella.
+* Si cambia la estructura de la base, hay que modificar tres servicios.
+* En un pico, todas las escrituras llegan juntas a la misma base.
+
 ### Justificación de la elección
 
-Elegimos **Publish-Subscribe**. Resuelve los dos pendientes de la Iteración 1: el Servicio de Correo ya no espera al Servicio de Viajes, y los picos de actualizaciones quedan en el broker en lugar de saturar al Servicio de Viajes (QA-5). La demora que agrega el broker es de segundos, muy por debajo de los 5 minutos que pide QA-1.
+Elegimos **Publish-Subscribe**. Resuelve los dos pendientes de la Iteración 1: el Servicio de Correo ya no espera al Servicio de Viajes, y los picos de actualizaciones quedan en el broker en lugar de saturar al Servicio de Viajes (QA-5). La demora que agrega el broker es de segundos, muy por debajo de los 5 minutos que pide QA-1. Descartamos Shared data porque obliga a compartir la base del Servicio de Viajes, y cualquier cambio en ella afectaría a tres servicios.
 
 Las tres tácticas se aplican directamente: los consumidores del Servicio de Viajes y los procesadores de correo corren en paralelo, el examinador de correos prioriza a los usuarios con viajes próximos y el archivado es una tarea programada. Decisión registrada en [ADR-002](ADR-002-Patron-publish-subscribe).
 
@@ -82,7 +93,7 @@ Las tres tácticas se aplican directamente: los consumidores del Servicio de Via
 
 | Componente | Qué hace |
 |---|---|
-| Examinador | Decide qué buzones revisar y cada cuánto, dando prioridad a los usuarios con viajes próximos. Parte del Servicio de Correo. |
+| Examinador | Decide qué buzones revisar y cada cuánto: los de usuarios con un viaje en los próximos 7 días o en curso, cada 5 minutos, y el resto, cada 60 minutos. Los buzones de proveedores que avisan los correos nuevos (notificaciones push) no se consultan: se procesan cuando llega el aviso. Parte del Servicio de Correo. |
 | Procesadores de correo | Leen los correos nuevos, detectan los de viaje, extraen los datos de la reserva y publican el evento "ReservaDetectada". Corren varios en paralelo. Parte del Servicio de Correo. |
 | Servicio de Integraciones | Recibe los cambios y cancelaciones de los proveedores y publica el evento "ReservaActualizada". El detalle se ve en la Iteración 3. |
 | Broker de mensajes | Recibe los eventos y los guarda hasta que el Servicio de Viajes los consume. Corre en varias instancias (táctica 1 de la Iteración 1). |
@@ -126,16 +137,17 @@ El resto de los componentes de la Iteración 1 no cambia.
 
 - Ganamos independencia entre servicios y tolerancia a picos a cambio de un componente más, que también hay que replicar.
 - La reserva tarda unos segundos en aparecer en el panel, pero queda muy por debajo de los 5 minutos.
-- Priorizar buzones hace que los usuarios sin viajes próximos vean sus reservas nuevas con más demora.
+- Priorizar buzones hace que los usuarios sin viajes próximos vean sus reservas nuevas con hasta 60 minutos de demora.
+- Examinar todos los buzones cada 5 minutos serían 50.000 consultas por segundo. Con notificaciones push y prioridades bajan a unas 1.750 por segundo, que atienden unos 70 procesadores de correo ([[ADR-010](https://github.com/facubelmonte/Trabajo-especial-trotamundos/wiki/Iteracion-2/ADR-010-Tactica-priorizar-eventos-y-notificaciones-push)](ADR-010-Tactica-priorizar-eventos-y-notificaciones-push)).
 - El archivado nocturno es simple, pero un viaje terminado puede seguir visible algunas horas.
 
 ### Estado de los drivers
 
-| Driver | Estado | Comentario |
-|---|---|---|
-| UC-1 | Cumplido | El correo se revisa, se procesa y la reserva llega al Servicio de Viajes por el broker. |
-| UC-5 | Cumplido | Las reservas se agrupan por viaje y los viajes terminados se archivan con una tarea programada. |
-| QA-1 | Parcial | El camino interno es asíncrono y rápido. Falta definir cómo recibe el Servicio de Integraciones los cambios de cada proveedor. |
-| QA-5 | Parcial | Los picos de actualizaciones quedan encolados en el broker. Falta el tráfico del panel. |
+| Driver | Estado | Comentario | Verificación contra la medida |
+|---|---|---|---|
+| UC-1 | Cumplido | El correo se revisa, se procesa y la reserva llega al Servicio de Viajes por el broker. | No tiene medida. Un correo nuevo se procesa en segundos si el proveedor avisa; si no, en hasta 5 min (viaje próximo) o 60 min (resto). |
+| UC-5 | Cumplido | Las reservas se agrupan por viaje y los viajes terminados se archivan con una tarea programada. | No tiene medida. La tarea corre cada noche: un viaje terminado sale del panel en menos de 24 h. |
+| QA-1 | Parcial | El camino interno es asíncrono y rápido. Falta definir cómo recibe el Servicio de Integraciones los cambios de cada proveedor. | Medida: 5 min. Broker, consumidor y guardado suman segundos. Falta el tiempo hasta que el Servicio de Integraciones recibe el cambio del proveedor (Iteración 3). |
+| QA-5 | Parcial | Los picos de actualizaciones quedan encolados en el broker. Falta el tráfico del panel. | Una tormenta que cancela 50.000 vuelos genera unas 500.000 actualizaciones. Con 50 consumidores de 100 eventos/s cada uno (5.000/s), se procesan en 100 s. Falta el tráfico del panel. |
 
 **Próxima iteración:** [Iteración 3](Iteracion-3) — integraciones con terceros (UC-3, UC-6, QA-6, QA-7, QA-10).
