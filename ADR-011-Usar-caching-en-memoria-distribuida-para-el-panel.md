@@ -1,6 +1,6 @@
 # ADR-011: Usar caching en memoria distribuida para el panel
 
-* **Estado:** Propuesto
+* **Estado:** Aceptado
 * **Fecha:** 2026-11-15
 * **Decisores:** Geronimo, Gonzalo, Facundo, Juan Pedro
 * **Iteración:** 4 · **Drivers:** QA-2, QA-5
