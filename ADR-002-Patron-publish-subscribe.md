@@ -22,6 +22,7 @@ En la Iteración 1 el Servicio de Correo y el Servicio de Integraciones le enví
 
 1. Cliente-Servidor (llamada síncrona).
 2. Publish-Subscribe (con broker de mensajes).
+3. Shared data (base de datos compartida).
 
 ## Decisión
 
@@ -52,6 +53,12 @@ Se complementa con tres tácticas de diseño:
 * Bueno, porque permite sumar nuevos consumidores sin modificar a quien publica.
 * Malo, porque agrega el broker y una pequeña demora hasta que se consume el evento.
 
+### Shared data
+* Bueno, porque la reserva se guarda al instante, sin broker ni llamadas entre servicios.
+* Malo, porque rompe la regla de que cada microservicio tiene su propia base de datos.
+* Malo, porque un cambio en la base obliga a modificar tres servicios.
+
 ## Más información
 
 * Documentado en: [Iteración 2](Iteracion-2)
+* Tácticas con ADR propio: [[ADR-009](https://github.com/facubelmonte/Trabajo-especial-trotamundos/wiki/ADR-002-Patron-publish-subscribe/ADR-009-Tactica-introducir-concurrencia)](ADR-009-Tactica-introducir-concurrencia), [[ADR-010](https://github.com/facubelmonte/Trabajo-especial-trotamundos/wiki/ADR-002-Patron-publish-subscribe/ADR-010-Tactica-priorizar-eventos-y-notificaciones-push)](ADR-010-Tactica-priorizar-eventos-y-notificaciones-push).
