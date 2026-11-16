@@ -94,7 +94,7 @@ Las tres tácticas se aplican directamente: los plug-ins usan el Servicio de Via
 
 | Componente | Qué hace |
 |---|---|
-| Ventana de chat | Parte de la aplicación web y móvil. Envía los mensajes del usuario al asistente a través del API Gateway. |
+| Ventana de chat | Parte de la aplicación web y móvil. Envía los mensajes del usuario al asistente a través del API Gateway. Si el asistente avisa que está consultando, la ventana pregunta cada 2 segundos si llegó la respuesta. |
 | Servicio de Asistente Virtual | Nuevo microservicio. Corre en varias instancias en cada región y pasa por el Validador de Intercepción como los demás servicios. |
 | Núcleo de conversación | Guarda el contexto de cada conversación, detecta la intención del mensaje y se lo pasa al plug-in que corresponde. Parte del Servicio de Asistente Virtual. |
 | Reglas de intenciones | Configuración externa con las palabras clave de cada intención y los textos de respuesta en cada idioma. |
