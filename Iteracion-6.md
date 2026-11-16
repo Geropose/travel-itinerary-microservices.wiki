@@ -8,6 +8,7 @@ En esta iteración resolvemos cómo el equipo de datos consulta la información 
 - **CONST-6:** residencia de datos, los datos personales de cada usuario se guardan en la región donde se registró.
 - **QA-2 (H, M):** performance, el panel web tiene que seguir respondiendo en menos de 800 ms mientras corren las consultas pesadas.
 - **QA-5 (H, H):** escalabilidad, las consultas recorren los datos de 15 millones de cuentas.
+- **QA-4 (H, H):** disponibilidad, mantener el respaldo de las bases sin sacar los datos de la región.
 
 ## Paso 3: Elementos a refinar
 
@@ -29,7 +30,7 @@ Desventajas:
 * Un usuario que viaja lejos de su región tiene más latencia, porque sus datos siguen en su región de origen.
 * La read replica de respaldo ya no puede estar en la otra región: tiene que estar en otro centro de datos de la misma región.
 
-**Táctica 2: Anonimizar los datos** — *Seguridad.* Antes de llegar a analítica, se quitan los datos que identifican al usuario (nombre, correo, número de reserva). Solo quedan datos como destino, fechas, aerolínea y si hubo una cancelación.
+**Táctica 2: Anonimizar los datos** — *Seguridad.* Antes de llegar a analítica, se quitan los datos que identifican al usuario (nombre, correo, número de reserva). El número de reserva se reemplaza por un código que no identifica a nadie, para poder aplicar los cambios y cancelaciones a la misma reserva. Solo quedan datos como destino, fechas, aerolínea y si hubo una cancelación.
 
 Ventajas:
 * El equipo de datos trabaja sin acceder a información personal.
@@ -73,12 +74,12 @@ Desventajas:
 * La copia lee todas las bases de golpe y, en las regiones donde es de día, coincide con el uso de los usuarios.
 * Copia datos personales fuera de cada región si no se anonimizan antes.
 
-**Patrón 3: Service Data Replication por eventos.** El Servicio de Analítica tiene su propia base y la mantiene actualizada con los eventos que ya circulan por el broker desde la Iteración 2 ("ReservaDetectada", "ReservaActualizada" y el archivado de viajes).
+**Patrón 3: Service Data Replication por eventos.** El Servicio de Analítica tiene su propia base y la mantiene actualizada con los eventos del broker. Cada vez que el Servicio de Viajes guarda un cambio (de un correo, de un proveedor, manual o por el archivado), publica el evento "ViajeActualizado", y analítica lo consume.
 
 Ventajas:
 * No toca las bases de los demás servicios: el panel no se ve afectado.
 * Los datos llegan con minutos de atraso, no con un día.
-* Reutiliza el broker: no hay que modificar a quien publica los eventos.
+* Reutiliza el broker: solo hay que sumar un evento que publica el Servicio de Viajes.
 
 Desventajas:
 * La base de analítica guarda todo el histórico y crece mucho.
@@ -86,7 +87,7 @@ Desventajas:
 
 ### Justificación de la elección
 
-Elegimos **Service Data Replication por eventos**. Shared database pone en riesgo QA-2 y no cumple CONST-6. La copia periódica deja los datos con un día de atraso y lee todas las bases de golpe. Con eventos, analítica se alimenta del broker que ya tenemos y no le suma carga al panel.
+Elegimos **Service Data Replication por eventos**. Shared database pone en riesgo QA-2 y no cumple CONST-6. La copia periódica deja los datos con un día de atraso y lee todas las bases de golpe. Con eventos, analítica se alimenta del broker que ya tenemos y no le suma carga al panel. En la Iteración 4 descartamos este patrón para el panel porque la cache y las read replicas alcanzaban; acá no alcanzan, porque analítica necesita una base propia, sin datos personales y con los datos de todas las regiones.
 
 Las tres tácticas se aplican directamente: los datos personales quedan en la región de origen de cada usuario, un anonimizador en cada región quita los datos personales antes de que salgan hacia analítica, y las consultas pesadas se ejecutan con Map-Reduce. Decisión registrada en [ADR-016](ADR-016-Patron-service-data-replication) y [ADR-017](ADR-017-Tactica-separar-datos-por-region).
 
@@ -94,12 +95,13 @@ Las tres tácticas se aplican directamente: los datos personales quedan en la re
 
 | Componente | Qué hace |
 |---|---|
-| Anonimizador | Corre en cada región. Toma del broker los eventos de reservas y viajes, quita los datos personales y envía el resultado a la base de analítica. Parte del Servicio de Analítica. |
+| Gestor de viajes | Ahora, además, publica el evento "ViajeActualizado" cada vez que guarda un cambio. Parte del Servicio de Viajes. |
+| Anonimizador | Corre en cada región. Toma del broker los eventos "ViajeActualizado", quita los datos personales, reemplaza el número de reserva por un código y envía el resultado a la base de analítica. Parte del Servicio de Analítica. |
 | Base de analítica | Guarda el histórico anonimizado de todas las regiones. Como no tiene datos personales, puede estar en una sola región. |
 | Procesadores Map-Reduce | Ejecutan las consultas pesadas en paralelo sobre la base de analítica. Se encienden cuando hay una consulta y se apagan al terminar. Parte del Servicio de Analítica. |
 | Consultas del equipo de datos | Recibe las consultas del equipo de datos a través del API Gateway, con un permiso de analista, y devuelve los resultados. Parte del Servicio de Analítica. |
 | BD por región | Cada región tiene su propia base principal con los datos de los usuarios registrados en ella, y su read replica en otro centro de datos de la misma región. |
-| Enrutador global | Ahora envía a cada usuario a su región de origen, que viene indicada en el JWT, en lugar de a la región más cercana. |
+| Enrutador global | Ahora envía a cada usuario a su región de origen, que viene indicada en el JWT, en lugar de a la región más cercana. Antes de iniciar sesión todavía no hay JWT: la aplicación recuerda la región del usuario y la envía al iniciar sesión. En un dispositivo nuevo, el inicio de sesión va a la región más cercana y, si la cuenta no está ahí, se reenvía a la otra región. |
 
 La copia periódica de la Iteración 1 deja de usarse. El resto de los componentes de las iteraciones anteriores no cambia.
 
@@ -123,6 +125,7 @@ La copia periódica de la Iteración 1 deja de usarse. El resto de los component
 
 | Elemento | Responsabilidad | Drivers |
 |---|---|---|
+| Gestor de viajes | Avisar cada cambio guardado para que analítica esté al día. | UC-7 |
 | Anonimizador | Quitar los datos personales antes de que salgan de la región. | CONST-6, UC-7 |
 | Base de analítica | Guardar el histórico anonimizado para las consultas pesadas. | UC-7, QA-2 |
 | Procesadores Map-Reduce | Ejecutar las consultas pesadas en paralelo. | UC-7, QA-5 |
@@ -145,7 +148,8 @@ La copia periódica de la Iteración 1 deja de usarse. El resto de los component
 |---|---|---|---|
 | UC-7 | Cumplido | El equipo de datos consulta un histórico anonimizado que se alimenta de los eventos del broker. | No tiene medida. Las consultas no acceden a ninguna base de los demás servicios. |
 | CONST-6 | Cumplido | Los datos personales quedan en la región de origen y solo salen anonimizados. | Ninguna base fuera de la región de origen guarda datos personales de un usuario. |
-| QA-2 | Cumplido | Las consultas pesadas usan su propia base y no afectan al panel. | Medida: menos de 800 ms. Usuario en su región: igual que en la Iteración 4 (150 a 300 ms). Usuario de viaje en otra región: 150 ms más, como máximo 450 ms. |
+| QA-2 | Cumplido | Las consultas pesadas usan su propia base y no afectan al panel. | Medida: menos de 800 ms. Usuario en su región: 175 a 325 ms (los 150 a 300 ms de la Iteración 4 más los 25 ms de seguridad de la Iteración 5). Usuario de viaje en otra región: 150 ms más, como máximo 475 ms. |
 | QA-5 | Cumplido | Las consultas pesadas escalan agregando procesadores Map-Reduce. | Suponemos 180 millones de reservas en el histórico (15 millones de cuentas, 4 reservas por año, 3 años). Un procesador recorre 1 millón por minuto: con 50 procesadores, una consulta completa tarda unos 4 minutos. |
+| QA-4 | Parcial | La read replica de respaldo pasa a otro centro de datos de la misma región. | Medida: máximo 5 min por mes. Caída de una instancia: 15 s. Caída de la base principal o de un centro de datos: la read replica del otro centro de datos pasa a principal en 1 min. Caída de una región entera: sus usuarios quedan sin servicio hasta que se recupere. Es un riesgo aceptado por CONST-6. |
 
 **Próxima iteración:** [Iteración 7](Iteracion-7) — asistente virtual (UC-8, UC-6, QA-12, QA-4, QA-9).
