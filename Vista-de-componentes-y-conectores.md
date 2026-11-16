@@ -1,7 +1,7 @@
 # Vista de componentes y conectores — Trotamundos
 
 **Tipo de vista:** Componentes y conectores (C&C).  
-**Alcance:** Arquitectura lógica consolidada después de las iteraciones 1 a 5 de ADD.  
+**Alcance:** Arquitectura lógica consolidada después de las iteraciones 1 a 7 de ADD.  
 **Responsable de la documentación:** Geronimo, Gonzalo, Facundo, Juan Pedro  
 **Estado:** Diseño arquitectónico documentado; esta vista no certifica implementación.
 
@@ -31,6 +31,7 @@ Esta vista documenta cómo se relacionan los componentes principales de Trotamun
 | Servicio de Viajes | Gestionar reservas e itinerarios; consumir eventos, atender el panel y archivar viajes terminados. |
 | Caché del panel | Agilizar las lecturas frecuentes del panel; invalidarse al cambiar los datos relevantes. |
 | Servicio de Analítica | Procesar datos para consultas analíticas pesadas sin cargar las consultas operativas. |
+| Servicio de Asistente Virtual | Resolver consultas de estado, reprogramaciones y problemas menores mediante plug-ins, y derivar casos complejos a la agencia preferida. |
 | Bases de datos propias | Almacenar datos del dominio de cada servicio; otros servicios no acceden directamente a ellas. |
 | Registro de accesos | Registrar intentos de acceso no autorizado, como parte del diseño de seguridad. |
 | Monitor de salud | Revisar periódicamente el estado de cada instancia y reiniciar o sacar de servicio las que no responden. |
@@ -48,6 +49,7 @@ Esta vista documenta cómo se relacionan los componentes principales de Trotamun
 | Servicio de Viajes → caché / BD de Viajes | Lecturas, escrituras e invalidación | Implementar CQRS liviano con caché y réplicas de lectura. |
 | Correo / Integraciones → terceros | APIs externas a través de adaptadores | Aislar diferencias entre proveedores y facilitar incorporar otros nuevos. |
 | Servicio de Viajes → broker → Analítica | Evento `ViajeActualizado`, anonimizado en cada región | Separar la carga analítica sin sacar datos personales de la región. |
+| API Gateway → Servicio de Asistente Virtual | HTTP/REST con validación JWT (si demora más de 3 s, el chat consulta cada 2 s) | Atender consultas conversacionales manteniendo seguridad y tolerancia ante demoras externas. | | Servicio de Asistente Virtual → Viajes / Integraciones | HTTP/REST propagando el JWT del usuario | Consultar estado y delegar reprogramaciones o derivaciones a terceros sin acoplarse a sus APIs. |
 
 ## 5. Decisiones arquitectónicas reflejadas
 
@@ -70,8 +72,7 @@ Esta vista documenta cómo se relacionan los componentes principales de Trotamun
 - **Asistente virtual (UC-8):** se diseñó en la Iteración 7 y se incorpora a esta vista con los diagramas nuevos.
 
 ## 7. Referencias internas
-
 - [Análisis inicial](An%C3%A1lisis-inicial)
-- [Iteración 1](Iteracion-1), [Iteración 2](Iteracion-2), [Iteración 3](Iteracion-3), [Iteración 4](Iteracion-4), [Iteración 5](Iteracion-5)
+- [Iteración 1](Iteracion-1), [Iteración 2](Iteracion-2), [Iteración 3](Iteracion-3), [Iteración 4](Iteracion-4), [Iteración 5](Iteracion-5), [Iteración 6](Iteracion-6), [Iteración 7](Iteracion-7)
 - [Diagramas de secuencia](Diagrama-de-secuencia)
 
