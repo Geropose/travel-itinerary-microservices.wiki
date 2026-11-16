@@ -35,10 +35,11 @@ Se complementa con tres tácticas de diseño:
 
 ## Consecuencias
 
-* **Bueno:** Las consultas frecuentes no acceden a la base de datos y las lecturas escalan independientemente de las escrituras.
-* **Bueno:** La caída de una base de datos o de una región no deja al sistema sin servicio.
-* **Malo:** Hay más costo de infraestructura: cache, read replicas y una segunda región.
-* **Malo:** Después de un cambio, el panel puede mostrar el dato anterior por unos segundos.
+* **Bueno:** Cerca del 90 % de las consultas del panel se responde desde la cache en ~150 ms (100 ms red + 20 ms gateway + 10 ms cache + margen) y el 10 % restante desde read replicas en ~300 ms, muy por debajo de los 800 ms de QA-2.
+* **Bueno:** En el pico de 20.000 req/s, solo llegan 2.000 req/s a las read replicas repartidas entre regiones, evitando saturar la base principal (QA-5).
+* **Bueno:** Si falla la base principal, una read replica toma su lugar en ~1 min, dentro del tope de 5 min/mes de QA-4.
+* **Malo:** Hay más costo de infraestructura: cache distribuida, read replicas y despliegue en dos regiones.
+* **Malo:** Después de un cambio, el panel puede mostrar el dato anterior por unos segundos hasta invalidar la cache y actualizar las réplicas.
 
 ## Pros y contras de las opciones
 
