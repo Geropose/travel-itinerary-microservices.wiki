@@ -20,7 +20,7 @@ En esta iteración resolvemos cómo se conecta Trotamundos con los sistemas exte
 
 ### Tácticas propuestas
 
-**Táctica 1: Adherirse a estadares** — *Interoperabilidad.* Nos comunicamos con los terceros usando los protocolos y formatos estándar que ellos ofrecen (REST, JSON, XML).
+**Táctica 1: Adherirse a estándares** — *Interoperabilidad.* Nos comunicamos con los terceros usando los protocolos y formatos estándar que ellos ofrecen (REST, JSON, XML).
 
 Ventajas:
 * No hay que inventar un protocolo para cada proveedor.
@@ -144,6 +144,6 @@ La publicación en redes sociales, que en la Iteración 1 hacía el Servicio de 
 | QA-6 | Cumplido en diseño | Los proveedores de viaje se integran por sus APIs estándar a través de adaptadores. | Medida: 99 % sin intervención manual. Cada adaptador traduce el formato estándar de su proveedor y registra los mensajes que no puede traducir. El porcentaje se mide en el prototipo con un lote de mensajes de prueba de cada proveedor simulado. |
 | QA-7 | Parcial | Hay adaptadores para correo y redes sociales. Falta el acceso seguro a los correos. | Medida: primeros correos en menos de 5 min y publicación en menos de 3 s. Al conectar una cuenta, el Examinador la revisa con prioridad máxima en el primer minuto: los primeros correos se procesan en menos de 2 min. Publicar en una red social es una llamada al adaptador de alrededor de 1 s. |
 | QA-10 | Cumplido | Un nuevo medio de transporte se suma con un adaptador nuevo, sin modificar los existentes. | Medida: menos de 2 semanas y ningún módulo modificado. Sumar trenes es un adaptador nuevo, su configuración y su ADR: estimamos 1 semana de desarrollo y 0 módulos modificados. |
-| QA-1 | Cumplido | Los cambios de los proveedores se reciben o se consultan cada pocos minutos y llegan al panel por el broker. | Medida: 5 min. Peor caso: proveedor sin aviso, consultado cada 2 min, más segundos de traducción y broker, más 100 s de cola en un pico (Iteración 2): alrededor de 3 min 50 s. |
+| QA-1 | Cumplido | Los cambios de los proveedores se reciben o se consultan cada 2 minutos y llegan al panel por el broker. | Medida: 5 min. Peor caso: proveedor sin aviso, consultado cada 2 min, más segundos de traducción y broker, más 100 s de cola en un pico (Iteración 2): alrededor de 3 min 50 s. |
 
 **Próxima iteración:** [Iteración 4](Iteracion-4) — panel web y móvil (UC-4, QA-2, QA-3, QA-11).
