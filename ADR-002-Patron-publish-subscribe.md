@@ -61,4 +61,4 @@ Se complementa con tres tácticas de diseño:
 ## Más información
 
 * Documentado en: [Iteración 2](Iteracion-2)
-* Tácticas con ADR propio: [[ADR-009](https://github.com/facubelmonte/Trabajo-especial-trotamundos/wiki/ADR-002-Patron-publish-subscribe/ADR-009-Tactica-introducir-concurrencia)](ADR-009-Tactica-introducir-concurrencia), [[ADR-010](https://github.com/facubelmonte/Trabajo-especial-trotamundos/wiki/ADR-002-Patron-publish-subscribe/ADR-010-Tactica-priorizar-eventos-y-notificaciones-push)](ADR-010-Tactica-priorizar-eventos-y-notificaciones-push).
+* Tácticas con ADR propio: [ADR-009](ADR-009-Tactica-introducir-concurrencia), [ADR-010](ADR-010-Tactica-priorizar-eventos-y-notificaciones-push).
