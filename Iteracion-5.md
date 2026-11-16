@@ -87,7 +87,7 @@ Desventajas:
 
 Elegimos **Validador de Intercepción**. Concentra las reglas de seguridad en un componente reutilizable, en lugar de repartirlas en un proxy por servicio. Lo ubicamos en el API Gateway, que ya es el único punto de entrada al sistema, y también en cada microservicio, para cumplir con la defensa en profundidad. Descartamos validar solo en el gateway porque, si alguien lo saltea, los datos quedan sin protección.
 
-Las tres tácticas se aplican directamente: el Servicio de Autenticación genera los JWT, los validadores verifican la autorización en el gateway y en cada servicio, y el acceso al correo se hace con el permiso del usuario. Decisión registrada en [ADR-005](ADR-005-Patron-validador-de-intercepcion).
+Las tres tácticas se aplican directamente: el Servicio de Autenticación genera los JWT, los validadores verifican la autorización en el gateway y en cada servicio, y el acceso al correo se hace con el permiso del usuario. Decisiones registradas en [ADR-005](ADR-005-Patron-validador-de-intercepcion), [ADR-014](ADR-014-Tactica-autenticacion-centralizada-jwt) y [ADR-015](ADR-015-Tactica-acceso-al-correo-con-oauth).
 
 ## Paso 5: Instanciación de componentes
 
