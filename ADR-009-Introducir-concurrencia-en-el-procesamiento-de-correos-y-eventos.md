@@ -1,6 +1,6 @@
 # ADR-009: Introducir concurrencia en el procesamiento de correos y eventos
 
-* **Estado:** Propuesto
+* **Estado:** Aceptado
 * **Fecha:** 2026-11-15
 * **Decisores:** Geronimo, Gonzalo, Facundo, Juan Pedro
 * **Iteración:** 2 · **Drivers:** QA-1, QA-5
