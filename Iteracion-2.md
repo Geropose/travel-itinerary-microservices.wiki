@@ -87,8 +87,7 @@ Desventajas:
 
 Elegimos **Publish-Subscribe**. Resuelve los dos pendientes de la Iteración 1: el Servicio de Correo ya no espera al Servicio de Viajes, y los picos de actualizaciones quedan en el broker en lugar de saturar al Servicio de Viajes (QA-5). La demora que agrega el broker es de segundos, muy por debajo de los 5 minutos que pide QA-1. Descartamos Shared data porque obliga a compartir la base del Servicio de Viajes, y cualquier cambio en ella afectaría a tres servicios.
 
-Las tres tácticas se aplican directamente: los consumidores del Servicio de Viajes y los procesadores de correo corren en paralelo, el examinador de correos prioriza a los usuarios con viajes próximos y el archivado es una tarea programada. Decisión registrada en [ADR-002](ADR-002-Patron-publish-subscribe).
-
+Las tres tácticas se aplican directamente: los consumidores del Servicio de Viajes y los procesadores de correo corren en paralelo, el examinador de correos prioriza a los usuarios con viajes próximos y el archivado es una tarea programada. Decisiones registradas en [ADR-002](ADR-002-Patron-publish-subscribe), [ADR-009](ADR-009-Tactica-introducir-concurrencia) y [ADR-010](ADR-010-Tactica-priorizar-eventos-y-notificaciones-push).
 ## Paso 5: Instanciación de componentes
 
 | Componente | Qué hace |
