@@ -58,8 +58,8 @@ Esta vista documenta cómo se relacionan los componentes principales de Trotamun
 | [ADR-003](ADR-003-Patron-adapter) — Adapter | Adaptadores para APIs de terceros y correo | QA-6, QA-7, QA-10 |
 | [ADR-004](ADR-004-Patron-cqrs-liviano) — CQRS liviano | Caché, lecturas desacopladas y réplicas | QA-2, QA-3, QA-4 |
 | [ADR-005](ADR-005-Patron-validador-de-intercepcion) — Validador de Intercepción | Autenticación y validadores en Gateway y servicios | QA-8, QA-9 |
-| [[ADR-016](https://github.com/facubelmonte/Trabajo-especial-trotamundos/wiki/Vista-de-componentes-y-conectores/ADR-016-Patron-service-data-replication)](ADR-016-Patron-service-data-replication) — Service Data Replication | Analítica alimentada por eventos anonimizados | UC-7, CONST-6 |
-| [[ADR-018](https://github.com/facubelmonte/Trabajo-especial-trotamundos/wiki/Vista-de-componentes-y-conectores/ADR-018-Patron-plug-in)](ADR-018-Patron-plug-in) — Plug-in | Asistente virtual con un plug-in por tipo de consulta | UC-8, QA-12 |
+| [ADR-016](ADR-016-Patron-service-data-replication) — Service Data Replication | Analítica alimentada por eventos anonimizados | UC-7, CONST-6 |
+| [ADR-018](ADR-018-Patron-plug-in) — Plug-in | Asistente virtual con un plug-in por tipo de consulta | UC-8, QA-12 |
 
 ## 6. Consideraciones y límites de la vista
 
