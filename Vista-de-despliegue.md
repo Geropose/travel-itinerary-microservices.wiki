@@ -2,7 +2,8 @@
 
 Esta vista muestra en qué servidores (nodos) corre cada parte de Trotamundos y cómo se conectan entre sí.
 Reúne lo decidido en la Iteración 1 (réplicas, balanceador y monitor de salud), la Iteración 2 (broker de
-mensajes) y la Iteración 4 (dos regiones, cache y read replicas).
+mensajes), la Iteración 4 (dos regiones, cache y read replicas), la Iteración 6 (datos personales por región
+y analítica anonimizada) y la Iteración 7 (Asistente Virtual).
 
 <img width="800" alt="vista-despliegue" src="https://github.com/user-attachments/assets/7e17d22c-38e0-49f2-987a-f6a4dc97e236" />
 
