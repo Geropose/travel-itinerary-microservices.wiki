@@ -59,4 +59,4 @@ Se complementa con tres tácticas de diseño:
 ## Más información
 
 * Documentado en: [Iteración 5](Iteracion-5)
-* Tácticas con ADR propio: [[ADR-014](https://github.com/facubelmonte/Trabajo-especial-trotamundos/wiki/ADR-005-Patron-validador-de-intercepcion/ADR-014-Tactica-autenticacion-centralizada-jwt)](ADR-014-Tactica-autenticacion-centralizada-jwt), [[ADR-015](https://github.com/facubelmonte/Trabajo-especial-trotamundos/wiki/ADR-005-Patron-validador-de-intercepcion/ADR-015-Tactica-acceso-al-correo-con-oauth)](ADR-015-Tactica-acceso-al-correo-con-oauth).
+* Tácticas con ADR propio: [ADR-014](ADR-014-Tactica-autenticacion-centralizada-jwt), [ADR-015](ADR-015-Tactica-acceso-al-correo-con-oauth).
