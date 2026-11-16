@@ -22,6 +22,7 @@ Trotamundos se tiene que comunicar con muchos terceros: aerolíneas, hoteles, re
 
 1. Enterprise Service Bus (ESB).
 2. Adapter.
+3. Wrapper.
 
 ## Decisión
 
@@ -50,6 +51,10 @@ Se complementa con tres tácticas de diseño:
 * Bueno, porque cada adaptador es chico, independiente y fácil de probar.
 * Bueno, porque encaja con los microservicios que ya tenemos.
 * Malo, porque puede haber código repetido entre adaptadores parecidos.
+
+### Wrapper
+* Bueno, porque es más rápido de programar que un adaptador.
+* Malo, porque no hay una interfaz común: sumar un proveedor obliga a modificar el Servicio de Integraciones.
 
 ## Más información
 
