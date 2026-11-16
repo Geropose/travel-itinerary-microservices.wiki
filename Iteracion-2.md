@@ -29,7 +29,7 @@ Desventajas:
 * Hay que evitar que dos procesos trabajen sobre la misma reserva al mismo tiempo.
 * Más procesos implica más consumo de recursos.
 
-**Táctica 2: Priorizar eventos** — *Performance.* Los buzones de usuarios con un viaje próximo o en curso se examinan más seguido que los de usuarios sin viajes cercanos.
+**Táctica 2: Priorizar eventos** — *Performance.* Los buzones de usuarios con un viaje próximo o en curso se examinan más seguido que los de usuarios sin viajes cercanos. Los buzones de proveedores que avisan los correos nuevos (notificaciones push) no se consultan: se procesan cuando llega el aviso.
 
 Ventajas:
 * Las actualizaciones importantes llegan primero.
@@ -93,7 +93,7 @@ Las tres tácticas se aplican directamente: los consumidores del Servicio de Via
 
 | Componente | Qué hace |
 |---|---|
-| Examinador | Decide qué buzones revisar y cada cuánto: los de usuarios con un viaje en los próximos 7 días o en curso, cada 5 minutos, y el resto, cada 60 minutos. Los buzones de proveedores que avisan los correos nuevos (notificaciones push) no se consultan: se procesan cuando llega el aviso. Parte del Servicio de Correo. |
+| Examinador | Decide qué buzones revisar y cada cuánto: los de usuarios con un viaje en los próximos 7 días o en curso, cada 5 minutos, y el resto, cada 60 minutos. Los buzones de proveedores que avisan los correos nuevos (notificaciones push) no se consultan: se procesan cuando llega el aviso. Una cuenta recién conectada se revisa en el primer minuto. Parte del Servicio de Correo. |
 | Procesadores de correo | Leen los correos nuevos, detectan los de viaje, extraen los datos de la reserva y publican el evento "ReservaDetectada". Corren varios en paralelo. Parte del Servicio de Correo. |
 | Servicio de Integraciones | Recibe los cambios y cancelaciones de los proveedores y publica el evento "ReservaActualizada". El detalle se ve en la Iteración 3. |
 | Broker de mensajes | Recibe los eventos y los guarda hasta que el Servicio de Viajes los consume. Corre en varias instancias (táctica 1 de la Iteración 1). |
@@ -137,7 +137,7 @@ El resto de los componentes de la Iteración 1 no cambia.
 
 - Ganamos independencia entre servicios y tolerancia a picos a cambio de un componente más, que también hay que replicar.
 - La reserva tarda unos segundos en aparecer en el panel, pero queda muy por debajo de los 5 minutos.
-- Priorizar buzones hace que los usuarios sin viajes próximos vean sus reservas nuevas con hasta 60 minutos de demora.
+- Priorizar buzones hace que los usuarios sin viajes próximos vean sus reservas nuevas con hasta 60 minutos de demora. No afecta a QA-1, que mide los cambios que informa el proveedor (Iteración 3), y esas reservas son de viajes que no son inminentes.
 - Examinar todos los buzones cada 5 minutos serían 50.000 consultas por segundo. Con notificaciones push y prioridades bajan a unas 1.750 por segundo, que atienden unos 70 procesadores de correo ([ADR-010](ADR-010-Tactica-priorizar-eventos-y-notificaciones-push)).
 - El archivado nocturno es simple, pero un viaje terminado puede seguir visible algunas horas.
 
