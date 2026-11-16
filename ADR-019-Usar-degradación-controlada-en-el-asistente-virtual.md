@@ -1,6 +1,6 @@
 # ADR-019: Usar degradación controlada en el asistente virtual
 
-* **Estado:** Propuesto
+* **Estado:** Aceptado
 * **Fecha:** 2026-11-15
 * **Decisores:** Geronimo, Gonzalo, Facundo, Juan Pedro
 * **Iteración:** 7 · **Drivers:** QA-4, UC-8, UC-6
