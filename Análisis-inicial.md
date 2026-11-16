@@ -198,5 +198,13 @@ Para comprobar en el Paso 7 de cada iteración si se cumple cada medida, usamos 
 | Latencia de red entre el usuario y su región | 100 ms |
 | Latencia extra si el usuario está en otra región | 150 ms |
 | Disponibilidad pedida por QA-4 | 5 minutos por mes, aproximadamente 99,99 % |
+| Consultas del panel que se responden desde la cache | 90 % |
+| Tiempo del API Gateway / de la cache | 20 ms / 10 ms |
+| Validar el JWT / consultar un permiso | 1 ms / 20 ms |
+| Buzones que revisa un procesador de correo | 25 por segundo |
+| Eventos que procesa un consumidor | 100 por segundo |
+| Vuelos cancelados en una tormenta grande | 50.000 |
+| Reservas en el histórico de analítica | 180 millones (15 millones de cuentas, 4 reservas por año, 3 años) |
+| Reservas que recorre un procesador Map-Reduce | 1 millón por minuto |
 
 
