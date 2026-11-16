@@ -49,7 +49,8 @@ Esta vista documenta cómo se relacionan los componentes principales de Trotamun
 | Servicio de Viajes → caché / BD de Viajes | Lecturas, escrituras e invalidación | Implementar CQRS liviano con caché y réplicas de lectura. |
 | Correo / Integraciones → terceros | APIs externas a través de adaptadores | Aislar diferencias entre proveedores y facilitar incorporar otros nuevos. |
 | Servicio de Viajes → broker → Analítica | Evento `ViajeActualizado`, anonimizado en cada región | Separar la carga analítica sin sacar datos personales de la región. |
-| API Gateway → Servicio de Asistente Virtual | HTTP/REST con validación JWT (si demora más de 3 s, el chat consulta cada 2 s) | Atender consultas conversacionales manteniendo seguridad y tolerancia ante demoras externas. | | Servicio de Asistente Virtual → Viajes / Integraciones | HTTP/REST propagando el JWT del usuario | Consultar estado y delegar reprogramaciones o derivaciones a terceros sin acoplarse a sus APIs. |
+| API Gateway → Servicio de Asistente Virtual | HTTP/REST con validación JWT (si demora más de 3 s, el chat consulta cada 2 s) | Atender consultas conversacionales manteniendo seguridad y tolerancia ante demoras externas. |
+| Servicio de Asistente Virtual → Viajes / Integraciones | HTTP/REST propagando el JWT del usuario | Consultar estado y delegar reprogramaciones o derivaciones a terceros sin acoplarse a sus APIs. |
 
 ## 5. Decisiones arquitectónicas reflejadas
 
