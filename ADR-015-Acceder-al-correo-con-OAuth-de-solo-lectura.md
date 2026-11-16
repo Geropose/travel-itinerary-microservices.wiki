@@ -1,6 +1,6 @@
 # ADR-015: Acceder al correo con OAuth de solo lectura
 
-* **Estado:** Propuesto
+* **Estado:** Aceptado
 * **Fecha:** 2026-11-15
 * **Decisores:** Geronimo, Gonzalo, Facundo, Juan Pedro
 * **Iteración:** 5 · **Drivers:** QA-8, QA-7
