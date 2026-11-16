@@ -1,6 +1,6 @@
 # ADR-010: Priorizar eventos y usar notificaciones push para examinar los buzones
 
-* **Estado:** Propuesto
+* **Estado:** Aceptado
 * **Fecha:** 2026-11-15
 * **Decisores:** Geronimo, Gonzalo, Facundo, Juan Pedro
 * **Iteración:** 2 · **Drivers:** UC-1, QA-5, QA-7
