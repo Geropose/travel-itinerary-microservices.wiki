@@ -14,14 +14,14 @@ Esta vista documenta cómo se relacionan los componentes principales de Trotamun
 <img width="700" alt="vista-cc" src="https://github.com/user-attachments/assets/c8103b09-9858-487b-8626-36467817ec9c" />
 
 
-**Nota de interpretación:** es una vista lógica. La redundancia de instancias, el despliegue en dos regiones y la replicación de bases de datos se detallan en las iteraciones 1 y 4. Las bases de datos separadas respetan la decisión de microservicios; el esquema de la figura agrupa réplicas de Viajes para facilitar la lectura. Las flechas resumen relaciones relevantes y no describen la totalidad de las solicitudes posibles.
+**Nota de interpretación:** es una vista lógica. La redundancia de instancias, el despliegue en dos regiones y la replicación de bases de datos se detallan en las iteraciones 1, 4 y 6. Las bases de datos separadas respetan la decisión de microservicios; el esquema de la figura agrupa réplicas de Viajes para facilitar la lectura. Las flechas resumen relaciones relevantes y no describen la totalidad de las solicitudes posibles.
 
 ## 3. Componentes y responsabilidades
 
 | Componente | Responsabilidad principal |
 |---|---|
 | Aplicación web y aplicación móvil | Presentar el panel y permitir gestionar y consultar los viajes del usuario. |
-| Enrutador global y balanceador de carga | Enviar solicitudes a una región e instancia disponibles; contribuir al failover y al escalado. |
+| Enrutador global y balanceador de carga | Enviar a cada usuario a su región de origen y repartir las solicitudes entre las instancias disponibles; contribuir al escalado. |
 | API Gateway | Proporcionar el punto de entrada a los servicios y aplicar un validador de intercepción. |
 | Servicio de Autenticación | Autenticar usuarios y emitir JWT. |
 | Servicio de Usuarios | Gestionar cuentas, permisos para compartir itinerarios y listas de remitentes permitidos. |
