@@ -35,10 +35,10 @@ Se complementa con tres tácticas de diseño:
 
 ## Consecuencias
 
-* **Bueno:** Si el Servicio de Viajes se cae, los eventos esperan en el broker y no se pierden.
-* **Bueno:** Los picos quedan encolados y se procesan agregando consumidores.
-* **Malo:** Se agrega un componente nuevo, el broker, que hay que operar y replicar.
-* **Malo:** La reserva tarda unos segundos en aparecer y un evento puede llegar dos veces, así que hay que ignorar los repetidos.
+* **Bueno:** Si el Servicio de Viajes se cae, los eventos esperan en el broker y no se pierden; el camino interno (broker + consumidor + guardado) suma solo unos segundos, muy por debajo de los 5 minutos de QA-1.
+* **Bueno:** Los picos quedan encolados y se procesan con concurrencia: ante una tormenta de 50.000 vuelos cancelados (~500.000 actualizaciones), 50 consumidores a 100 eventos/s cada uno (5.000/s) vacían la cola en ~100 s, frente a ~83 min en forma secuencial (QA-5).
+* **Malo:** Se agrega un componente nuevo, el broker, que hay que operar y replicar (3 instancias para no perder eventos).
+* **Malo:** Hay consistencia eventual (segundos de demora) y entrega repetida posible: los consumidores deben ignorar duplicados.
 
 ## Pros y contras de las opciones
 
