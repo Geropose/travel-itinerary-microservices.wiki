@@ -35,17 +35,18 @@ Para satisfacer la disponibilidad y escalabilidad se complementa con tres tácti
 
 ## Consecuencias
 
-* **Bueno:** Cada servicio escala y falla de forma independiente; una caída en la ingesta no tira abajo el panel de viajes (QA-4, QA-5).
+* **Bueno:** Cada servicio escala y falla de forma independiente: para un pico de 20.000 req/s (500 req/s por instancia), el servicio más cargado escala hasta 40 instancias en 2 a 3 minutos sin replicar los demás (QA-5).
+* **Bueno:** Con redundancia activa (mínimo 3 instancias por servicio) y ping-echo cada 5 s (3 fallas = 15 s para aislar una instancia), la caída de un nodo no corta el panel ni consume el margen de 5 min/mes (QA-4).
 * **Bueno:** Despliegue y mantenimiento independiente de cada módulo sin necesidad de recompilar todo el sistema.
-* **Malo:** Es un sistema distribuido, lo que agrega mayor complejidad de operación, red y monitoreo.
-* **Malo:** Mantener los datos consistentes entre múltiples bases de datos requiere consistencia eventual.
+* **Malo:** Mayor costo base de cómputo (al menos 3 instancias por servicio, unas 3 veces el costo de una sola) y mayor complejidad de operación y monitoreo distribuido.
+* **Malo:** La comunicación por red suma latencia entre servicios y mantener consistencia entre bases separadas requiere consistencia eventual.
 
 ## Pros y contras de las opciones
 
 ### Capas
 * Bueno, porque es más simple de desarrollar, probar y desplegar al principio.
 * Bueno, porque una única base de datos evita problemas de sincronización entre servicios.
-* Malo, porque escala entero (mayor costo) y una falla en una parte puede tumbar todo el sistema.
+* Malo, porque para absorber 20.000 req/s hay que replicar la aplicación completa (hasta 40 veces el monolito entero) y una falla en una parte puede tumbar todo el sistema.
 
 ### Microservicios
 * Bueno, porque aísla fallas por servicio y permite escalabilidad elástica.
