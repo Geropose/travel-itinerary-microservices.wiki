@@ -35,6 +35,7 @@ y analítica anonimizada) y la Iteración 7 (Asistente Virtual).
 | Monitor de salud | Revisa las instancias y reinicia las que no responden. | QA-4 |
 | BD principales (cada región) | Las bases de datos de cada servicio con los usuarios de esa región; reciben sus escrituras. | UC-4, CONST-6 |
 | Read replicas (otro centro de datos de la misma región) | Responden las lecturas y, si falla la principal, pasan a ser la principal. | QA-2, QA-4, QA-5 |
+| Base de analítica y procesadores Map-Reduce (una región) | Histórico anonimizado de todas las regiones y procesadores paralelos bajo demanda para consultas pesadas. | UC-7, QA-2, QA-5, CONST-6 |
 
 ## Aclaraciones
 
@@ -42,3 +43,4 @@ y analítica anonimizada) y la Iteración 7 (Asistente Virtual).
 - Cada microservicio tiene su propia base de datos; en el diagrama se dibujan agrupadas para que se lea mejor.
 - Los servicios de Correo e Integraciones se conectan por internet con los sistemas externos desde las dos
   regiones.
+- La base de analítica no guarda datos personales (el Anonimizador los quita en cada región antes de enviarlos), por lo que puede alojarse en una sola región sin incumplir CONST-6.
