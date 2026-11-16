@@ -47,7 +47,7 @@ Esta vista documenta cómo se relacionan los componentes principales de Trotamun
 | Broker → Servicio de Viajes | Entrega asíncrona de eventos | Absorber picos y procesar cambios de forma paralela e idempotente. |
 | Servicio de Viajes → caché / BD de Viajes | Lecturas, escrituras e invalidación | Implementar CQRS liviano con caché y réplicas de lectura. |
 | Correo / Integraciones → terceros | APIs externas a través de adaptadores | Aislar diferencias entre proveedores y facilitar incorporar otros nuevos. |
-| Datos de viajes → Analítica | Copia o alimentación de datos analíticos | Separar carga analítica de la operación de viajes. |
+| Servicio de Viajes → broker → Analítica | Evento `ViajeActualizado`, anonimizado en cada región | Separar la carga analítica sin sacar datos personales de la región. |
 
 ## 5. Decisiones arquitectónicas reflejadas
 
@@ -58,6 +58,8 @@ Esta vista documenta cómo se relacionan los componentes principales de Trotamun
 | [ADR-003](ADR-003-Patron-adapter) — Adapter | Adaptadores para APIs de terceros y correo | QA-6, QA-7, QA-10 |
 | [ADR-004](ADR-004-Patron-cqrs-liviano) — CQRS liviano | Caché, lecturas desacopladas y réplicas | QA-2, QA-3, QA-4 |
 | [ADR-005](ADR-005-Patron-validador-de-intercepcion) — Validador de Intercepción | Autenticación y validadores en Gateway y servicios | QA-8, QA-9 |
+| [[ADR-016](https://github.com/facubelmonte/Trabajo-especial-trotamundos/wiki/Vista-de-componentes-y-conectores/ADR-016-Patron-service-data-replication)](ADR-016-Patron-service-data-replication) — Service Data Replication | Analítica alimentada por eventos anonimizados | UC-7, CONST-6 |
+| [[ADR-018](https://github.com/facubelmonte/Trabajo-especial-trotamundos/wiki/Vista-de-componentes-y-conectores/ADR-018-Patron-plug-in)](ADR-018-Patron-plug-in) — Plug-in | Asistente virtual con un plug-in por tipo de consulta | UC-8, QA-12 |
 
 ## 6. Consideraciones y límites de la vista
 
@@ -65,7 +67,7 @@ Esta vista documenta cómo se relacionan los componentes principales de Trotamun
 - **Consistencia:** los eventos pueden duplicarse; el Servicio de Viajes debe procesarlos de modo idempotente. Las lecturas desde caché y réplicas pueden tener demoras de propagación.
 - **Disponibilidad:** las instancias redundantes, las réplicas y el enrutamiento entre regiones son decisiones de diseño cuya efectividad deberá validarse con pruebas.
 - **Atributos no visibles por completo:** internacionalización y funcionalidades avanzadas requieren vistas o especificaciones adicionales.
-- **Módulo avanzado de la segunda entrega:** la opción A (recomendador) o B (chatbot) todavía figura como pendiente de selección en el análisis inicial; por ello no se incorpora como componente confirmado.
+- **Asistente virtual (UC-8):** se diseñó en la Iteración 7 y se incorpora a esta vista con los diagramas nuevos.
 
 ## 7. Referencias internas
 
