@@ -35,10 +35,11 @@ Se complementa con tres tácticas de diseño:
 
 ## Consecuencias
 
-* **Bueno:** Un nuevo medio de transporte se suma con un adaptador nuevo, sin tocar los existentes.
-* **Bueno:** Si un adaptador falla, los demás siguen funcionando.
-* **Malo:** Hay que programar y mantener un adaptador por cada tercero.
-* **Malo:** Si un proveedor cambia su API, hay que actualizar su adaptador.
+* **Bueno:** Un nuevo medio de transporte (trenes, autobuses) se suma con 1 adaptador nuevo y su configuración, en ~1 semana estimada y con 0 módulos existentes modificados (cumple QA-10: < 2 semanas).
+* **Bueno:** Si un adaptador falla, los demás siguen funcionando, y cada adaptador registra los mensajes que no puede traducir para sostener >= 99 % de procesamiento automático (QA-6).
+* **Bueno:** En el peor caso (proveedor sin aviso consultado cada 2 min + traducción/broker + 100 s de cola en pico), las actualizaciones llegan en ~3 min 50 s, dentro de los 5 min de QA-1.
+* **Malo:** Hay que programar y mantener un adaptador por cada tercero, y consultar cada 2 min a los que no avisan cambios suma tráfico constante.
+* **Malo:** Si un proveedor cambia su API, su adaptador deja de funcionar hasta que se actualice.
 
 ## Pros y contras de las opciones
 
