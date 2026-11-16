@@ -40,6 +40,17 @@ Desventajas:
 * La comunicación por red agrega latencia y puede fallar.
 * Mantener los datos consistentes entre servicios es más difícil.
 
+**Estilo 3: Orientación a servicios (SOA).** El sistema se divide en servicios grandes que se comunican a través de un bus central (ESB), que enruta y traduce los mensajes entre ellos.
+
+Ventajas:
+* Los servicios se pueden reutilizar entre distintas aplicaciones.
+* El bus central resuelve la comunicación y la traducción entre los servicios.
+
+Desventajas:
+* El bus central es un punto único de falla y un cuello de botella en los picos.
+* Los servicios son más grandes que los microservicios, así que escalan con menos detalle.
+* Es común que los servicios compartan bases de datos.
+
 ### Tácticas propuestas
 
 **Táctica 1: Redundancia (replicación de instancias)** — *Disponibilidad.* Cada servicio corre en varias instancias al mismo tiempo. Si una falla, las otras siguen atendiendo.
