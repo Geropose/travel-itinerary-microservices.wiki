@@ -150,4 +150,4 @@ El resto de los componentes de la Iteración 1 no cambia.
 | QA-1 | Parcial | El camino interno es asíncrono y rápido. Falta definir cómo recibe el Servicio de Integraciones los cambios de cada proveedor. | Medida: 5 min. Broker, consumidor y guardado suman segundos. Falta el tiempo hasta que el Servicio de Integraciones recibe el cambio del proveedor (Iteración 3). |
 | QA-5 | Parcial | Los picos de actualizaciones quedan encolados en el broker. Falta el tráfico del panel. | Una tormenta que cancela 50.000 vuelos genera unas 500.000 actualizaciones. Con 50 consumidores de 100 eventos/s cada uno (5.000/s), se procesan en 100 s. Falta el tráfico del panel. |
 
-Próxima iteración: Iteración 3 — integraciones con terceros (UC-3, UC-6, QA-6, QA-7, QA-10, QA-1).
+**Próxima iteración:** [Iteración 3](Iteracion-3) — integraciones con terceros (UC-3, UC-6, QA-6, QA-7, QA-10, QA-1).
