@@ -147,4 +147,4 @@ El resto de los componentes de las iteraciones anteriores no cambia.
 | QA-9 | Cumplido | Solo el dueño y las personas designadas ven el itinerario; los demás intentos se rechazan y registran. | Medida: registro en menos de 1 s y menos de 200 ms extra. Validar el JWT no usa la red (1 ms por validador) y consultar el permiso tarda 20 ms: suma unos 25 ms. El registro del intento es asíncrono y tarda milisegundos. |
 | QA-7 | Cumplido | La conexión con los proveedores de correo ya es segura. | Sin cambios en los tiempos: el permiso OAuth se pide una sola vez, al conectar la cuenta. |
 
-**Próxima iteración:** [[Iteración 6](https://github.com/facubelmonte/Trabajo-especial-trotamundos/wiki/Iteracion-5/Iteracion-6)](Iteracion-6) — analítica y residencia de datos (UC-7, CONST-6, QA-2, QA-5).
+**Próxima iteración:** [[Iteración 6](https://github.com/facubelmonte/Trabajo-especial-trotamundos/wiki/Iteracion-5/Iteracion-6)](Iteracion-6) — analítica y residencia de datos (UC-7, CONST-6, QA-2, QA-5, QA-4).
