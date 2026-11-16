@@ -61,3 +61,4 @@ Se complementa con tres tácticas de diseño:
 
 * Documentado en: [Iteración 4](Iteracion-4)
 * Tácticas con ADR propio: [ADR-011](ADR-011-Tactica-caching-en-memoria-distribuida), [ADR-012](ADR-012-Tactica-read-replicas), [ADR-013](ADR-013-Tactica-redundancia-geografica).
+* Ajustado en la [[Iteración 6](https://github.com/facubelmonte/Trabajo-especial-trotamundos/wiki/ADR-004-Patron-cqrs-liviano/Iteracion-6)](Iteracion-6): por la residencia de datos, el respaldo de cada base está en la misma región ([[ADR-017](https://github.com/facubelmonte/Trabajo-especial-trotamundos/wiki/ADR-004-Patron-cqrs-liviano/ADR-017-Tactica-separar-datos-por-region)](ADR-017-Tactica-separar-datos-por-region)). Si cae una región entera, sus usuarios quedan sin servicio hasta que se recupere.
