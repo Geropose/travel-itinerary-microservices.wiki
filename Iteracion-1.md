@@ -87,7 +87,7 @@ Desventajas:
 
 Elegimos **microservicios**. 
 Ya que los dos drivers principales de esta iteración (QA-4 y QA-5) exigen aislar fallas y escalar partes del sistema por separado, y las capas no permiten ninguna de las dos cosas.
-Además, el escaneo de correos y la integración con terceros tienen una carga muy distinta a la del panel de viajes: tiene sentido que escalen de forma independiente. Aceptamos el costo de una mayor complejidad.
+Descartamos la orientación a servicios porque su bus central es un punto único de falla y un cuello de botella en los picos, justo lo que QA-4 y QA-5 no toleran. Además, el escaneo de correos y la integración con terceros tienen una carga muy distinta a la del panel de viajes: tiene sentido que escalen de forma independiente. Aceptamos el costo de una mayor complejidad.
 
 Las tres tácticas se aplican directamente sobre los microservicios. Decisión registrada en
 [ADR-001](ADR-001-Estilo-microservicios).
@@ -146,15 +146,16 @@ Cada servicio tiene su propia base de datos y corre en varias instancias (tácti
 - Ganamos disponibilidad y escalabilidad a cambio de más complejidad (más componentes que operar y monitorear).
 - La redundancia mejora la disponibilidad pero aumenta el costo de infraestructura.
 - En esta iteración los servicios se llaman de forma síncrona. Si el Servicio de Viajes está lento, el Servicio de Correo tiene que esperar. Esto se revisa en la Iteración 2.
+- Cada servicio corre con al menos 3 instancias, así que el costo de servidores es unas 3 veces el de una sola instancia.
 
 ### Estado de los drivers
 
-| Driver | Estado | Comentario |
-|---|---|---|
-| CRN-1 | Cumplido | La estructura general está definida. |
-| CONST-1 | Cumplido | Hay aplicación web y móvil. |
-| QA-4 | Parcial | Hay redundancia y detección de fallas. Falta replicar las bases de datos y pensar qué pasa si cae un centro de datos entero. |
-| QA-5 | Parcial | Hay escalado horizontal. Falta resolver los picos en el procesamiento de actualizaciones (Iteración 2). |
-| UC-1 a UC-7 | Parcial | Cada caso de uso tiene un servicio responsable, falta el detalle. |
+| Driver | Estado | Comentario | Verificación contra la medida |
+|---|---|---|---|
+| CRN-1 | Cumplido | La estructura general está definida. | No tiene medida. |
+| CONST-1 | Cumplido | Hay aplicación web y móvil. | No tiene medida. |
+| QA-4 | Parcial | Hay redundancia y detección de fallas. Falta replicar las bases de datos y pensar qué pasa si cae un centro de datos entero. | Medida: máximo 5 min por mes. El monitor hace ping cada 5 s y saca una instancia después de 3 pings sin respuesta (15 s). Como hay al menos 3 instancias, la caída de una no corta el servicio. Pero si falla una base de datos, recuperarla desde un respaldo lleva más de 30 min: todavía no se cumple. |
+| QA-5 | Parcial | Hay escalado horizontal. Falta resolver los picos en el procesamiento de actualizaciones (Iteración 2). | Medida: 2 millones de usuarios activos semanales. En el pico llegan unas 20.000 solicitudes/s. Con 500 solicitudes/s por instancia, el servicio más cargado necesita 40 instancias, que el balanceador agrega en 2 o 3 minutos. Falta el pico de actualizaciones. |
+| UC-1 a UC-7 | Parcial | Cada caso de uso tiene un servicio responsable, falta el detalle. | No tienen medida. |
 
 **Próxima iteración:** [Iteración 2](Iteracion-2) — actualización automática de viajes (UC-1, UC-5, QA-1, QA-5).
