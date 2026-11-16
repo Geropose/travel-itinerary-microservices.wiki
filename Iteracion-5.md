@@ -93,7 +93,7 @@ Las tres tácticas se aplican directamente: el Servicio de Autenticación genera
 
 | Componente | Qué hace |
 |---|---|
-| Servicio de Autenticación | Nuevo microservicio. Valida las credenciales del usuario, guarda las contraseñas encriptadas y genera el JWT. |
+| Servicio de Autenticación | Nuevo microservicio. Valida las credenciales del usuario, guarda las contraseñas con hash (nadie puede leerlas) y genera el JWT. |
 | Validador de Intercepción | Está en el API Gateway y en cada microservicio. Valida el JWT y los permisos de cada solicitud, rechaza las no autorizadas y las envía al registro de accesos. |
 | Registro de accesos | Guarda los intentos de acceso no autorizado. |
 | Permisos de itinerarios | Guarda qué personas fueron designadas para ver cada itinerario. Parte del Servicio de Usuarios. |
