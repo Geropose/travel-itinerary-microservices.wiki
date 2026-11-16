@@ -36,6 +36,7 @@ integración futura (QA-10).
 - **QA-9: Seguridad:** el sistema debe permitir compartir itinerarios asegurando que solo las personas designadas puedan verlos.
 - **QA-10: Evolucionabilidad:** la arquitectura debe prever la integración futura de otros medios de transporte (trenes, autobuses), apoyándose en ADRs y contratos para tener alta trazabilidad.
 - **QA-11: Usabilidad:** se requiere una interfaz rica, y el sistema debe estar preparado para operar en el mercado internacional (varios idiomas y regiones).
+- **QA-12: Performance:** el asistente virtual debe responder cada mensaje del usuario en menos de 3 segundos.
 
 ## 3. Restricciones (CONST)
 
@@ -44,6 +45,7 @@ integración futura (QA-10).
 - **CONST-3:** la arquitectura se documenta con ADRs en formato MADR y con vistas arquitectónicas, en una Wiki de GitHub.
 - **CONST-4:** el proceso ADD debe tener como mínimo 4 iteraciones.
 - **CONST-5:** el prototipo debe seguir un enfoque *spec-driven* (contratos definidos antes de programar).
+- **CONST-6:** los datos personales de cada usuario deben guardarse en la región donde se registró, para cumplir las leyes de protección de datos de cada país.
 
 ## 4. Preocupaciones (CRN)
 
@@ -160,6 +162,17 @@ integración futura (QA-10).
 | Artefacto | Interfaz de usuario |
 | Respuesta | La interfaz se presenta en el idioma y con los formatos del usuario, con componentes interactivos ricos, y el usuario completa la tarea sin ayuda |
 | Medida de respuesta | Completa la tarea en menos de 2 minutos, con una tasa de error menor al 5 % |
+
+### SEI 12 (QA-12: Performance)
+
+| Parte | Descripción |
+|---|---|
+| Fuente | Un usuario |
+| Estímulo | Le escribe al asistente virtual (por ejemplo, "¿mi vuelo de mañana sigue en horario?") |
+| Ambiente | Operación normal |
+| Artefacto | Asistente virtual |
+| Respuesta | El asistente detecta la consulta, busca los datos del viaje y responde |
+| Medida de respuesta | Responde cada mensaje en menos de 3 segundos |
 
 ## 6. Árbol de utilidad
 
