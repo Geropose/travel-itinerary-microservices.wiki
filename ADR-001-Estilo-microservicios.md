@@ -60,4 +60,4 @@ Para satisfacer la disponibilidad y escalabilidad se complementa con tres tácti
 ## Más información
 
 * Documentado en: [Iteración 1](Iteracion-1)
-* Tácticas con ADR propio: [[ADR-006](https://github.com/facubelmonte/Trabajo-especial-trotamundos/wiki/ADR-001-Estilo-microservicios/ADR-006-Tactica-redundancia-activa)](ADR-006-Tactica-redundancia-activa), [[ADR-007](https://github.com/facubelmonte/Trabajo-especial-trotamundos/wiki/ADR-001-Estilo-microservicios/ADR-007-Tactica-ping-echo)](ADR-007-Tactica-ping-echo), [[ADR-008](https://github.com/facubelmonte/Trabajo-especial-trotamundos/wiki/ADR-001-Estilo-microservicios/ADR-008-Tactica-balanceador-de-carga)](ADR-008-Tactica-balanceador-de-carga).
+* Tácticas con ADR propio: [ADR-006](ADR-006-Tactica-redundancia-activa), [ADR-007](ADR-007-Tactica-ping-echo), [ADR-008](ADR-008-Tactica-balanceador-de-carga).
