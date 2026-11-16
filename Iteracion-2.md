@@ -138,7 +138,7 @@ El resto de los componentes de la Iteración 1 no cambia.
 - Ganamos independencia entre servicios y tolerancia a picos a cambio de un componente más, que también hay que replicar.
 - La reserva tarda unos segundos en aparecer en el panel, pero queda muy por debajo de los 5 minutos.
 - Priorizar buzones hace que los usuarios sin viajes próximos vean sus reservas nuevas con hasta 60 minutos de demora.
-- Examinar todos los buzones cada 5 minutos serían 50.000 consultas por segundo. Con notificaciones push y prioridades bajan a unas 1.750 por segundo, que atienden unos 70 procesadores de correo ([[ADR-010](https://github.com/facubelmonte/Trabajo-especial-trotamundos/wiki/Iteracion-2/ADR-010-Tactica-priorizar-eventos-y-notificaciones-push)](ADR-010-Tactica-priorizar-eventos-y-notificaciones-push)).
+- Examinar todos los buzones cada 5 minutos serían 50.000 consultas por segundo. Con notificaciones push y prioridades bajan a unas 1.750 por segundo, que atienden unos 70 procesadores de correo ([ADR-010](ADR-010-Tactica-priorizar-eventos-y-notificaciones-push)).
 - El archivado nocturno es simple, pero un viaje terminado puede seguir visible algunas horas.
 
 ### Estado de los drivers
@@ -150,4 +150,4 @@ El resto de los componentes de la Iteración 1 no cambia.
 | QA-1 | Parcial | El camino interno es asíncrono y rápido. Falta definir cómo recibe el Servicio de Integraciones los cambios de cada proveedor. | Medida: 5 min. Broker, consumidor y guardado suman segundos. Falta el tiempo hasta que el Servicio de Integraciones recibe el cambio del proveedor (Iteración 3). |
 | QA-5 | Parcial | Los picos de actualizaciones quedan encolados en el broker. Falta el tráfico del panel. | Una tormenta que cancela 50.000 vuelos genera unas 500.000 actualizaciones. Con 50 consumidores de 100 eventos/s cada uno (5.000/s), se procesan en 100 s. Falta el tráfico del panel. |
 
-**Próxima iteración:** [Iteración 3](Iteracion-3) — integraciones con terceros (UC-3, UC-6, QA-6, QA-7, QA-10).
+**Próxima iteración:** [Iteración 6](Iteracion-6) — analítica y residencia de datos (UC-7, CONST-6, QA-2, QA-5).
