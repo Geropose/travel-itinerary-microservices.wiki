@@ -1,6 +1,6 @@
 # ADR-013: Usar redundancia geográfica
 
-* **Estado:** Propuesto
+* **Estado:** Aceptado
 * **Fecha:** 2026-11-15
 * **Decisores:** Geronimo, Gonzalo, Facundo, Juan Pedro
 * **Iteración:** 4 · **Drivers:** QA-4, QA-11, QA-2
