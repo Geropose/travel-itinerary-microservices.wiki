@@ -1,6 +1,6 @@
 # ADR-016: Usar Service Data Replication por eventos para la analítica
 
-* **Estado:** Propuesto
+* **Estado:** Aceptado
 * **Fecha:** 2026-11-15
 * **Decisores:** Geronimo, Gonzalo, Facundo, Juan Pedro
 * **Iteración:** 6 · **Drivers:** UC-7, CONST-6, QA-2, QA-5
@@ -26,11 +26,11 @@ El equipo de datos necesita ejecutar consultas pesadas sobre tendencias, destino
 
 ## Decisión
 
-Opción elegida: **Service Data Replication por eventos**, porque el Servicio de Analítica arma su propia base con los eventos que ya circulan por el broker, sin tocar las bases de los demás servicios.
+Opción elegida: **Service Data Replication por eventos**, porque el Servicio de Analítica arma su propia base con el evento "ViajeActualizado", que el Servicio de Viajes publica en el broker cada vez que guarda un cambio, sin tocar las bases de los demás servicios.
 
 Se complementa con tres tácticas de diseño:
 1. **Separar los datos por región:** los datos personales quedan en la región de origen del usuario ([ADR-017](ADR-017-Tactica-separar-datos-por-region)).
-2. **Anonimizar los datos:** un anonimizador en cada región quita los datos personales antes de enviarlos a la base de analítica.
+2. **Anonimizar los datos:** un anonimizador en cada región quita los datos personales y reemplaza el número de reserva por un código antes de enviarlos a la base de analítica.
 3. **Map-Reduce:** las consultas pesadas se dividen y se ejecutan en paralelo.
 
 ## Consecuencias
@@ -53,7 +53,7 @@ Se complementa con tres tácticas de diseño:
 * Malo, porque lee todas las bases de golpe.
 
 ### Service Data Replication por eventos
-* Bueno, porque reutiliza el broker sin modificar a quien publica.
+* Bueno, porque reutiliza el broker: solo se suma un evento.
 * Bueno, porque no toca las bases de los demás servicios.
 * Malo, porque hay consistencia eventual entre los servicios y analítica.
 
