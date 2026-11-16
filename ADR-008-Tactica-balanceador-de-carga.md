@@ -1,6 +1,6 @@
 # ADR-008: Usar un balanceador de carga con escalado horizontal
 
-* **Estado:** Propuesto
+* **Estado:** Aceptado
 * **Fecha:** 2026-11-15
 * **Decisores:** Geronimo, Gonzalo, Facundo, Juan Pedro
 * **Iteración:** 1 · **Drivers:** QA-5, QA-4
@@ -24,7 +24,7 @@ Trotamundos tiene 2 millones de usuarios activos por semana. Ante un evento disr
 
 ## Decisión
 
-Opción elegida: **Balanceador de carga con escalado horizontal**, porque reparte las solicitudes entre las instancias y permite agregar instancias en los picos. Si una instancia atiende 500 solicitudes por segundo, el servicio más cargado necesita 40 instancias en el pico. El balanceador agrega instancias cuando el uso de procesador supera el 70 % y las saca cuando baja. El balanceador también está replicado.
+Opción elegida: **Balanceador de carga con escalado horizontal**, porque reparte las solicitudes entre las instancias y permite agregar instancias en los picos. Si una instancia atiende 500 solicitudes por segundo, el servicio más cargado necesita 40 instancias en el pico. El escalado automático agrega instancias cuando el uso de procesador supera el 70 % y las saca cuando baja; el balanceador les empieza a enviar solicitudes apenas están listas. El balanceador también está replicado.
 
 ## Consecuencias
 
