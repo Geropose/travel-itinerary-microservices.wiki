@@ -73,9 +73,19 @@ Desventajas:
 * Suma un paso en cada solicitud.
 * Si está mal configurado, puede bloquear accesos válidos.
 
+**Patrón 3: Gateway (control solo en el API Gateway).** Toda la seguridad se valida una sola vez en el API Gateway, que ya es el único punto de entrada. Los microservicios confían en todo lo que les llega.  
+
+Ventajas:
+* Hay una sola validación por solicitud, así que suma menos latencia.
+* Las reglas de seguridad están en un solo lugar.
+
+Desventajas:
+* Si alguien llega a un servicio sin pasar por el gateway (por ejemplo, desde otro servicio comprometido), accede a los datos sin ningún control.
+* No cumple con la defensa en profundidad.
+
 ### Justificación de la elección
 
-Elegimos **Validador de Intercepción**. Concentra las reglas de seguridad en un componente reutilizable, en lugar de repartirlas en un proxy por servicio. Lo ubicamos en el API Gateway, que ya es el único punto de entrada al sistema, y también en cada microservicio, para cumplir con la defensa en profundidad.
+Elegimos **Validador de Intercepción**. Concentra las reglas de seguridad en un componente reutilizable, en lugar de repartirlas en un proxy por servicio. Lo ubicamos en el API Gateway, que ya es el único punto de entrada al sistema, y también en cada microservicio, para cumplir con la defensa en profundidad. Descartamos validar solo en el gateway porque, si alguien lo saltea, los datos quedan sin protección.
 
 Las tres tácticas se aplican directamente: el Servicio de Autenticación genera los JWT, los validadores verifican la autorización en el gateway y en cada servicio, y el acceso al correo se hace con el permiso del usuario. Decisión registrada en [ADR-005](ADR-005-Patron-validador-de-intercepcion).
 
@@ -124,15 +134,17 @@ El resto de los componentes de las iteraciones anteriores no cambia.
 
 ### Trade-offs
 
-- Ganamos seguridad a cambio de performance: validar en el gateway y en cada servicio suma latencia en cada solicitud.
+- Ganamos seguridad a cambio de performance: validar en el gateway y en cada servicio suma unos 25 ms en cada solicitud.
 - El Servicio de Autenticación es crítico: si se cae, nadie puede iniciar sesión, así que también se replica.
-- Un JWT sigue siendo válido hasta que vence, así que le damos una duración corta para que un permiso quitado deje de servir rápido.
+- Un JWT sigue siendo válido hasta que vence, así que le damos una duración de 15 minutos para que un permiso quitado deje de servir rápido.
 
 ### Estado de los drivers
 
-| Driver | Estado | Comentario |
-|---|---|---|
-| UC-2 | Cumplido | El usuario gestiona su whitelist y el Servicio de Correo solo procesa correos de remitentes permitidos. |
-| QA-8 | Cumplido | El correo se lee con permiso OAuth de solo lectura, los tokens están encriptados, no se guardan contraseñas y los accesos no autorizados se rechazan y registran. |
-| QA-9 | Cumplido | Solo el dueño y las personas designadas ven el itinerario; los demás intentos se rechazan y registran. |
-| QA-7 | Cumplido | La conexión con los proveedores de correo ya es segura. |
+| Driver | Estado | Comentario | Verificación contra la medida |
+|---|---|---|---|
+| UC-2 | Cumplido | El usuario gestiona su whitelist y el Servicio de Correo solo procesa correos de remitentes permitidos. | No tiene medida. |
+| QA-8 | Cumplido en diseño | El correo se lee con permiso OAuth de solo lectura, los tokens están encriptados, no se guardan contraseñas y los accesos no autorizados se rechazan y registran. | Medida: 100 % de los accesos no autorizados bloqueados y registrados, y ninguna contraseña guardada. Toda solicitud pasa por un validador y no existe ningún campo para guardar contraseñas de correo. El 100 % se comprueba en el prototipo con pruebas de acceso sin token y con el token de otro usuario. |
+| QA-9 | Cumplido | Solo el dueño y las personas designadas ven el itinerario; los demás intentos se rechazan y registran. | Medida: registro en menos de 1 s y menos de 200 ms extra. Validar el JWT no usa la red (1 ms por validador) y consultar el permiso tarda 20 ms: suma unos 25 ms. El registro del intento es asíncrono y tarda milisegundos. |
+| QA-7 | Cumplido | La conexión con los proveedores de correo ya es segura. | Sin cambios en los tiempos: el permiso OAuth se pide una sola vez, al conectar la cuenta. |
+
+**Próxima iteración:** [[Iteración 6](https://github.com/facubelmonte/Trabajo-especial-trotamundos/wiki/Iteracion-5/Iteracion-6)](Iteracion-6) — analítica y residencia de datos (UC-7, CONST-6, QA-2, QA-5).
