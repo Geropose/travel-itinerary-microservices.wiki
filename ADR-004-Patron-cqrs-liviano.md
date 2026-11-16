@@ -22,6 +22,7 @@ El panel de viajes es lo que más consultan los usuarios. Tiene que responder en
 
 1. Cliente-servidor.
 2. CQRS liviano.
+3. Service Data Replication.
 
 ## Decisión
 
@@ -51,6 +52,12 @@ Se complementa con tres tácticas de diseño:
 * Bueno, porque cada parte se optimiza para su función.
 * Malo, porque hay que mantener la cache y las réplicas actualizadas.
 
+### Service Data Replication
+* Bueno, porque el panel tiene su propia base, separada de la del Servicio de Viajes.
+* Malo, porque agrega un servicio y una base más, y hay que sincronizarlos por eventos.
+* Malo, porque cuesta más que las read replicas, que la base de datos ya ofrece.
+
 ## Más información
 
 * Documentado en: [Iteración 4](Iteracion-4)
+* Tácticas con ADR propio: [[ADR-011](https://github.com/facubelmonte/Trabajo-especial-trotamundos/wiki/ADR-004-Patron-cqrs-liviano/ADR-011-Tactica-caching-en-memoria-distribuida)](ADR-011-Tactica-caching-en-memoria-distribuida), [[ADR-012](https://github.com/facubelmonte/Trabajo-especial-trotamundos/wiki/ADR-004-Patron-cqrs-liviano/ADR-012-Tactica-read-replicas)](ADR-012-Tactica-read-replicas), [[ADR-013](https://github.com/facubelmonte/Trabajo-especial-trotamundos/wiki/ADR-004-Patron-cqrs-liviano/ADR-013-Tactica-redundancia-geografica)](ADR-013-Tactica-redundancia-geografica).
